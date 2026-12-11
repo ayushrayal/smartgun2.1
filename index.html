@@ -1,0 +1,4771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Massage Gun 2.0 | Ultra-Portable Pocket Massager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&family=Bricolage+Grotesque:opsz,wght@12..96,600;700;800&family=Poppins:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #FCF6EF;
+      --bg-card: #FFFFFF;
+      --bg-light-mint: #EAF4EE;
+      --bg-bundle-active: #C8DFD2;
+      --primary-dark: #233B31;
+      --primary-deep: #142D1F;
+      --forest-green: #1F3D2A;
+      --text-muted: #6B7D60;
+      --text-black: #000000;
+      --problem-terracotta: #C05638;
+      --accent-yellow: #F6BA33;
+      --accent-yellow-dark: #D49B1F;
+      --accent-red: #D9383A;
+      --border-color: #E8E2D8;
+      --border-card: #ECE6DD;
+      --text-main: #142D1F;
+      --text-light: #8E9B93;
+      --font-body: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-heading: 'Bricolage Grotesque', 'Poppins', sans-serif;
+      --font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: var(--bg-cream);
+      font-family: var(--font-body);
+      color: var(--text-main);
+      line-height: 1.5;
+      padding: 24px 16px 60px;
+    }
+
+    h1, h2, h3, .product-title, .problem-headline {
+      font-family: var(--font-heading);
+    }
+
+    /* Container layout */
+    .product-page-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+
+    @media (min-width: 960px) {
+      .product-page-container {
+        grid-template-columns: 1.05fr 1fr;
+        gap: 48px;
+        align-items: start;
+      }
+    }
+
+    /* LEFT COLUMN: Gallery */
+    .gallery-column {
+      position: relative;
+    }
+
+    @media (min-width: 960px) {
+      .gallery-column {
+        position: sticky;
+        top: 24px;
+      }
+    }
+
+    .main-image-viewport {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: #FFFFFF;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px -10px rgba(30, 58, 43, 0.08);
+      border: 1px solid rgba(232, 226, 216, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .badge-pocket {
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      background-color: var(--accent-yellow);
+      color: #1E3A2B;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: 6px;
+      z-index: 10;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    }
+
+    .badge-counter {
+      position: absolute;
+      bottom: 20px;
+      right: 20px;
+      background: rgba(30, 58, 43, 0.82);
+      backdrop-filter: blur(4px);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 20px;
+      z-index: 10;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 1px solid rgba(0,0,0,0.06);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 10;
+      transition: all 0.2s ease;
+      color: var(--primary-dark);
+    }
+
+    .nav-arrow:hover {
+      background: #FAFAFA;
+      transform: translateY(-50%) scale(1.06);
+    }
+
+    .nav-arrow.prev { left: 18px; }
+    .nav-arrow.next { right: 18px; }
+
+    /* Carousel Slides */
+    .slider-container {
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #FFFFFF;
+    }
+
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .slide-svg {
+      width: 82%;
+      height: 82%;
+      object-fit: contain;
+    }
+
+    /* Thumbnails */
+    .thumbnails-track {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .thumb-item {
+      aspect-ratio: 1 / 1;
+      border-radius: 14px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-color);
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+    }
+
+    .thumb-item:hover {
+      border-color: #B2C4BA;
+      transform: translateY(-2px);
+    }
+
+    .thumb-item.active {
+      border: 2px solid var(--primary-dark);
+      box-shadow: 0 4px 12px rgba(30, 58, 43, 0.12);
+    }
+
+    .thumb-item svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* RIGHT COLUMN: Product Details */
+    .product-info-column {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    /* Header & Title */
+    .title-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .product-title {
+      font-size: 38px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      letter-spacing: -0.8px;
+      line-height: 1.15;
+    }
+
+    .version-tag {
+      background: var(--primary-dark);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 6px;
+      letter-spacing: 0.5px;
+    }
+
+    .tagline {
+      font-size: 17px;
+      font-weight: 500;
+      color: #384D40;
+      margin-top: 2px;
+    }
+
+    /* Rating row */
+    .rating-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #4A5B51;
+    }
+
+    .star-icons {
+      display: flex;
+      gap: 3px;
+      color: #F6BA33;
+    }
+
+    .reviews-count {
+      color: var(--text-muted);
+      cursor: pointer;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
+    .description-text {
+      font-size: 15px;
+      line-height: 1.6;
+      color: #46574D;
+      font-weight: 450;
+    }
+
+    /* 4 Feature Cards */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 580px) {
+      .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .feature-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-card);
+      border-radius: 16px;
+      padding: 16px 10px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+      transition: transform 0.2s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .feature-icon-wrap {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: #F4F8F5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary-dark);
+    }
+
+    .feature-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #2F4437;
+      line-height: 1.3;
+    }
+
+    /* Price Section Card */
+    .price-card {
+      background: #FFFFFF;
+      border-radius: 20px;
+      border: 1px solid var(--border-card);
+      padding: 22px;
+      box-shadow: 0 4px 18px rgba(30, 58, 43, 0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .price-main-row {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .current-price {
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      letter-spacing: -0.6px;
+    }
+
+    .mrp-price {
+      font-size: 15px;
+      color: var(--text-light);
+      text-decoration: line-through;
+      font-weight: 600;
+    }
+
+    .discount-pill {
+      background: var(--accent-red);
+      color: #FFFFFF;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 5px;
+      letter-spacing: 0.5px;
+      transform: translateY(-3px);
+    }
+
+    .savings-info {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--accent-red);
+      margin-top: -8px;
+    }
+
+    .taxes-info {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-top: -12px;
+    }
+
+    /* UPI Discount Banner */
+    .upi-banner {
+      background: var(--bg-light-mint);
+      border: 1px solid #CDE6D6;
+      border-radius: 12px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .upi-banner-text {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--primary-dark);
+    }
+
+    .upi-banner-text span {
+      font-weight: 800;
+    }
+
+    .upi-badge-logo {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: #0F783D;
+    }
+
+    /* Badges Row (Shipping, Warranty, Prepaid) */
+    .trust-badges-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mini-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background: #F8F6F1;
+      border: 1px solid #ECE6DB;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #394B3F;
+    }
+
+    /* BUNDLE & SAVE SECTION */
+    .bundle-header-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      margin: 8px 0 2px;
+    }
+
+    .bundle-header-divider::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: #E4DDD2;
+    }
+
+    .bundle-header-title {
+      position: relative;
+      background: var(--bg-cream);
+      padding: 0 16px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      text-transform: capitalize;
+      letter-spacing: 0.3px;
+    }
+
+    .bundles-container {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Bundle Card Option */
+    .bundle-card {
+      position: relative;
+      border-radius: 16px;
+      padding: 16px 18px;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      border: 1.5px solid transparent;
+    }
+
+    /* Dark active style (Option 1 default) */
+    .bundle-card.style-dark {
+      background: var(--primary-dark);
+      color: #FFFFFF;
+      border-color: var(--primary-dark);
+    }
+
+    .bundle-card.style-dark .bundle-sub {
+      color: #B5CBC0;
+    }
+
+    .bundle-card.style-dark .bundle-mrp {
+      color: #8DA698;
+    }
+
+    .bundle-card.style-dark .radio-circle {
+      border: 2px solid var(--accent-yellow);
+    }
+
+    .bundle-card.style-dark .radio-circle::after {
+      background: var(--accent-yellow);
+    }
+
+    /* Light sage active/inactive style (Option 2) */
+    .bundle-card.style-sage {
+      background: var(--bg-bundle-active);
+      color: var(--primary-dark);
+      border-color: #B6D4C3;
+    }
+
+    .bundle-card.style-sage .bundle-sub {
+      color: #3D5749;
+    }
+
+    .bundle-card.style-sage .bundle-mrp {
+      color: #6C8275;
+    }
+
+    .bundle-card.style-sage .radio-circle {
+      border: 2px solid #577564;
+    }
+
+    .bundle-card.style-sage .radio-circle::after {
+      background: var(--primary-dark);
+    }
+
+    /* Unselected states toggle */
+    .bundle-card.unselected {
+      background: #FFFFFF !important;
+      color: var(--text-main) !important;
+      border-color: var(--border-card) !important;
+    }
+
+    .bundle-card.unselected .bundle-sub {
+      color: var(--text-muted) !important;
+    }
+
+    .bundle-card.unselected .bundle-mrp {
+      color: var(--text-light) !important;
+    }
+
+    .bundle-card.unselected .radio-circle {
+      border: 2px solid #C4D2C9 !important;
+    }
+
+    .bundle-card.unselected .radio-circle::after {
+      display: none;
+    }
+
+    .bundle-card.selected {
+      box-shadow: 0 6px 20px rgba(30, 58, 43, 0.12);
+    }
+
+    .bundle-main-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .bundle-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .radio-circle {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .radio-circle::after {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .bundle-titles {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .bundle-name-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .bundle-name {
+      font-size: 15.5px;
+      font-weight: 700;
+    }
+
+    .pill-discount-yellow {
+      background: var(--accent-yellow);
+      color: #1E3A2B;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .bundle-sub {
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .bundle-prices {
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .bundle-price {
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .bundle-mrp {
+      font-size: 12.5px;
+      text-decoration: line-through;
+      font-weight: 600;
+    }
+
+    /* Popular pill positioned on top-right */
+    .badge-popular {
+      position: absolute;
+      top: -10px;
+      right: 18px;
+      background: var(--accent-yellow);
+      color: #1E3A2B;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 6px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+
+    /* Free gift item inside Option 2 */
+    .free-gift-row {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(30, 58, 43, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .gift-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .gift-thumbnail {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      background: #FFFFFF;
+      border: 1px solid rgba(0,0,0,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .gift-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .gift-badge {
+      background: var(--accent-yellow);
+      color: #1E3A2B;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 4px;
+      margin-left: 6px;
+    }
+
+    .gift-price {
+      font-size: 13px;
+      font-weight: 700;
+      color: #6C8275;
+      text-decoration: line-through;
+    }
+
+    /* ACTIONS: Quantity, Add to Cart, Buy Now */
+    .actions-row {
+      display: flex;
+      gap: 12px;
+    }
+
+    .quantity-control {
+      background: #FFFFFF;
+      border: 1.5px solid var(--primary-dark);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 115px;
+      height: 52px;
+      padding: 0 6px;
+      flex-shrink: 0;
+    }
+
+    .qty-btn {
+      background: transparent;
+      border: none;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--primary-dark);
+      width: 32px;
+      height: 32px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      transition: background 0.15s ease;
+    }
+
+    .qty-btn:hover {
+      background: #F0EAE1;
+    }
+
+    .qty-val {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      width: 24px;
+      text-align: center;
+    }
+
+    .btn-add-to-cart {
+      flex: 1;
+      height: 52px;
+      background: #FAF8F5;
+      border: 1.5px solid var(--primary-dark);
+      border-radius: 12px;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-add-to-cart:hover {
+      background: #ECE5DA;
+    }
+
+    .btn-buy-now {
+      width: 100%;
+      height: 56px;
+      background: var(--primary-dark);
+      border: none;
+      border-radius: 12px;
+      color: #FFFFFF;
+      font-size: 16.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 6px 18px rgba(30, 58, 43, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-buy-now:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 22px rgba(30, 58, 43, 0.28);
+    }
+
+    /* TRUST & SHIPPING DETAILS BOX */
+    .shipping-details-card {
+      background: #FFFFFF;
+      border-radius: 20px;
+      border: 1px solid var(--border-card);
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+    }
+
+    .shipping-item {
+      padding: 18px 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .shipping-item:not(:last-child) {
+      border-bottom: 1px solid #F0EBE3;
+    }
+
+    .shipping-icon {
+      color: var(--primary-dark);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .shipping-content {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .shipping-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .shipping-desc {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* PAYMENT METHODS STRIP */
+    .payment-trust-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+    }
+
+    .payment-logos-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .payment-logo-badge {
+      display: flex;
+      align-items: center;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #384D40;
+    }
+
+    .secure-checkout-caption {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+
+    /* ACCORDIONS (What's in the Box, How to Use, Care & Warranty) */
+    .accordions-container {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .accordion-item {
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .accordion-header {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 20px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .accordion-title {
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .accordion-toggle-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #C7DFD2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary-dark);
+      transition: all 0.25s ease;
+      flex-shrink: 0;
+    }
+
+    .accordion-item.open .accordion-toggle-btn {
+      transform: rotate(45deg);
+      background: var(--primary-dark);
+      color: #FFFFFF;
+    }
+
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s cubic-bezier(0, 1, 0, 1), padding 0.3s ease;
+      padding: 0;
+      color: #43544A;
+      font-size: 14.5px;
+      line-height: 1.6;
+    }
+
+    .accordion-item.open .accordion-content {
+      max-height: 500px;
+      padding-bottom: 20px;
+      transition: max-height 0.35s ease-in-out, padding 0.25s ease;
+    }
+
+    .accordion-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .accordion-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .bullet-check {
+      color: #2F6D48;
+      font-weight: 700;
+    }
+
+    /* Toast Notification for Interactive Action */
+    .toast-msg {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--primary-dark);
+      color: #FFFFFF;
+      padding: 12px 24px;
+      border-radius: 30px;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+      z-index: 1000;
+      opacity: 0;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .toast-msg.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* ==================== SECOND FOLD: THE PROBLEM ==================== */
+    .second-fold-wrapper {
+      max-width: 1240px;
+      margin: 70px auto 40px;
+      padding-top: 36px;
+      border-top: 1.5px solid rgba(232, 226, 216, 0.85);
+    }
+
+    .section-problem-header {
+      margin-bottom: 28px;
+    }
+
+    .problem-step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      background-color: var(--text-black);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 800;
+      border-radius: 50%;
+      margin-bottom: 12px;
+      font-family: var(--font-heading);
+    }
+
+    .problem-category {
+      display: block;
+      color: var(--problem-terracotta);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .problem-headline {
+      font-family: var(--font-heading);
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--primary-deep);
+      line-height: 1.22;
+      letter-spacing: -0.6px;
+      margin-bottom: 12px;
+    }
+
+    .problem-subheadline {
+      font-size: 16px;
+      color: #556658;
+      font-weight: 500;
+      max-width: 820px;
+      line-height: 1.6;
+    }
+
+    /* Grid for Video + Pain Points */
+    .problem-content-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 30px;
+      align-items: stretch;
+    }
+
+    @media (min-width: 960px) {
+      .problem-content-grid {
+        grid-template-columns: 1.15fr 1fr;
+        gap: 34px;
+      }
+    }
+
+    /* Video Player Column */
+    .problem-video-container {
+      position: relative;
+      background: #000000;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1.5px solid rgba(232, 226, 216, 0.85);
+      box-shadow: 0 12px 36px -10px rgba(35, 59, 49, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 380px;
+    }
+
+    .problem-video-container video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      border-radius: 22px;
+    }
+
+    .video-overlay-badge {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      background: rgba(20, 45, 31, 0.88);
+      backdrop-filter: blur(8px);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      letter-spacing: 0.4px;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      background: #EF4444;
+      border-radius: 50%;
+      box-shadow: 0 0 8px #EF4444;
+      animation: pulseLive 1.8s infinite;
+    }
+
+    @keyframes pulseLive {
+      0% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    /* Video controls overlay */
+    .video-controls-overlay {
+      position: absolute;
+      bottom: 16px;
+      right: 16px;
+      display: flex;
+      gap: 8px;
+      z-index: 5;
+    }
+
+    .video-ctrl-btn {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(4px);
+      border: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--primary-deep);
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    .video-ctrl-btn:hover {
+      background: #FFFFFF;
+      transform: scale(1.08);
+    }
+
+    /* Pain Point Cards Column */
+    .pain-points-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      justify-content: space-between;
+    }
+
+    .pain-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-card);
+      border-radius: 18px;
+      padding: 16px 18px;
+      box-shadow: 0 2px 10px rgba(35, 59, 49, 0.02);
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      transition: all 0.22s ease;
+    }
+
+    .pain-card:hover {
+      transform: translateY(-2px);
+      border-color: #B8D4C2;
+      box-shadow: 0 6px 18px rgba(35, 59, 49, 0.07);
+    }
+
+    .pain-emoji-wrap {
+      font-size: 24px;
+      line-height: 1;
+      flex-shrink: 0;
+      margin-top: 2px;
+      background: #FDF9F3;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #ECE4D6;
+    }
+
+    .pain-body {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .pain-target-tag {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: var(--problem-terracotta);
+    }
+
+    .pain-quote {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--primary-deep);
+      line-height: 1.45;
+    }
+
+    .pain-subtext {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-weight: 500;
+      line-height: 1.4;
+    }
+
+    /* Bottom Summary / Callout Note */
+    .problem-footer-note {
+      margin-top: 22px;
+      background: #FFF9ED;
+      border: 1px solid #F5E5C3;
+      border-radius: 16px;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .footer-note-icon {
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .footer-note-text {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: #5C4B25;
+      line-height: 1.5;
+    }
+
+    .footer-note-text strong {
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    /* ==================== SECTION 2: THE SOLUTION (VIDEO CAROUSEL) ==================== */
+    .smartgun-transition-banner {
+      width: 100%;
+      background: var(--primary-dark);
+      color: #FFFFFF;
+      padding: 14px 20px;
+      text-align: center;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      margin: 55px auto 40px;
+      border-radius: 14px;
+      box-shadow: 0 4px 16px rgba(35, 59, 49, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .smartgun-transition-banner .arrow-icon {
+      color: var(--accent-yellow);
+      font-weight: 900;
+      font-size: 16px;
+    }
+
+    .section-solution-wrapper {
+      max-width: 1240px;
+      margin: 0 auto 70px;
+      position: relative;
+    }
+
+    .solution-header-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .solution-header-left {
+      max-width: 820px;
+    }
+
+    .solution-category {
+      display: block;
+      color: #38704A;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .solution-headline {
+      font-family: var(--font-heading);
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--primary-deep);
+      line-height: 1.22;
+      letter-spacing: -0.6px;
+      margin-bottom: 10px;
+    }
+
+    .solution-subheadline {
+      font-size: 16px;
+      color: #556658;
+      font-weight: 500;
+      line-height: 1.6;
+    }
+
+    /* Carousel Navigation Controls on Header */
+    .carousel-nav-btns {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .carousel-arrow-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-card);
+      color: var(--primary-deep);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(35, 59, 49, 0.05);
+      transition: all 0.2s ease;
+    }
+
+    .carousel-arrow-btn:hover {
+      background: var(--primary-deep);
+      color: #FFFFFF;
+      border-color: var(--primary-deep);
+      transform: scale(1.05);
+    }
+
+    .carousel-arrow-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+      transform: none;
+      background: #FFFFFF;
+      color: var(--primary-deep);
+    }
+
+    /* Carousel Track and Cards */
+    .solution-carousel-container {
+      position: relative;
+      width: 100%;
+    }
+
+    .solution-carousel-track {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      padding: 10px 4px 20px;
+      scrollbar-width: none;
+    }
+
+    .solution-carousel-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* Desktop: 4 cards visible at a time */
+    .body-part-card {
+      flex: 0 0 calc((100% - 60px) / 4);
+      min-width: calc((100% - 60px) / 4);
+      scroll-snap-align: start;
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-card);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 6px 20px -6px rgba(35, 59, 49, 0.08);
+      position: relative;
+      aspect-ratio: 9 / 14;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .body-part-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px -6px rgba(35, 59, 49, 0.16);
+      border-color: #B2D1BD;
+    }
+
+    /* Tablet: 2-3 cards */
+    @media (max-width: 1024px) {
+      .body-part-card {
+        flex: 0 0 calc((100% - 40px) / 3);
+        min-width: calc((100% - 40px) / 3);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .body-part-card {
+        flex: 0 0 calc((100% - 20px) / 2);
+        min-width: calc((100% - 20px) / 2);
+      }
+    }
+
+    /* Mobile: 1 card visible, others scroll into view */
+    @media (max-width: 520px) {
+      .body-part-card {
+        flex: 0 0 88%;
+        min-width: 88%;
+        scroll-snap-align: center;
+      }
+    }
+
+    .card-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      background: #000000;
+    }
+
+    /* Top and Bottom Gradient Overlays */
+    .card-gradient-top {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 70px;
+      background: linear-gradient(180deg, rgba(0,0,0,0.5) 0%, transparent 100%);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .card-gradient-bottom {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 130px;
+      background: linear-gradient(0deg, rgba(15, 36, 26, 0.95) 0%, rgba(15, 36, 26, 0.6) 60%, transparent 100%);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Card Top Pill Badge */
+    .card-top-tag {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(6px);
+      color: var(--primary-deep);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 20px;
+      z-index: 3;
+      letter-spacing: 0.3px;
+    }
+
+    /* Sound / Play indicator */
+    .card-sound-indicator {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(4px);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 3;
+      transition: background 0.2s ease;
+    }
+
+    /* Bottom Info Content */
+    .card-info-content {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      right: 16px;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .card-title-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .play-arrow-icon {
+      color: var(--accent-yellow);
+      font-size: 13px;
+    }
+
+    .card-body-name {
+      font-family: var(--font-heading);
+      font-size: 20px;
+      font-weight: 800;
+      color: #FFFFFF;
+      letter-spacing: -0.3px;
+    }
+
+    .card-benefit-text {
+      font-size: 12.5px;
+      color: #D2E4DA;
+      font-weight: 500;
+      line-height: 1.35;
+    }
+
+    /* Dots Pagination Indicator */
+    .carousel-dots-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .carousel-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #D5CEBF;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .carousel-dot.active {
+      width: 28px;
+      border-radius: 10px;
+      background: var(--primary-deep);
+    }
+
+    /* ==================== SECTION 3: THREE STEPS ROUTINE ==================== */
+    .section-routine-wrapper {
+      max-width: 1240px;
+      margin: 80px auto 70px;
+      padding: 0 4px;
+    }
+
+    .routine-header-center {
+      text-align: center;
+      max-width: 780px;
+      margin: 0 auto 40px;
+    }
+
+    .routine-category {
+      display: inline-block;
+      color: var(--primary-dark);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .routine-headline {
+      font-family: var(--font-heading);
+      font-size: 38px;
+      font-weight: 800;
+      color: var(--primary-deep);
+      line-height: 1.2;
+      letter-spacing: -0.6px;
+      margin-bottom: 12px;
+    }
+
+    .routine-subheadline {
+      font-size: 16px;
+      color: #556658;
+      font-weight: 500;
+      line-height: 1.6;
+    }
+
+    /* 3 Steps Grid */
+    .routine-steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    @media (max-width: 900px) {
+      .routine-steps-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        max-width: 520px;
+        margin: 0 auto;
+      }
+    }
+
+    .step-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-card);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 4px 18px rgba(35, 59, 49, 0.04);
+      display: flex;
+      flex-direction: column;
+      transition: all 0.25s ease;
+    }
+
+    .step-card:hover {
+      transform: translateY(-4px);
+      border-color: #B2D1BD;
+      box-shadow: 0 12px 28px -6px rgba(35, 59, 49, 0.12);
+    }
+
+    /* Video Container with 1:1 Aspect Ratio */
+    .step-media-container {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: #000000;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .step-number-badge {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      background: var(--accent-yellow);
+      color: #1E3A2B;
+      font-size: 13px;
+      font-weight: 800;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+      z-index: 3;
+      letter-spacing: 0.2px;
+    }
+
+    .step-content-body {
+      padding: 22px 22px 26px;
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .step-card-title {
+      font-family: var(--font-heading);
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--primary-deep);
+      letter-spacing: -0.3px;
+      line-height: 1.3;
+    }
+
+    .step-card-desc {
+      font-size: 14.5px;
+      color: var(--text-muted);
+      line-height: 1.55;
+      font-weight: 450;
+    }
+
+    /* ==================== SECTION 4: FITS IN YOUR POCKET ==================== */
+    .section-pocket-wrapper {
+      max-width: 1240px;
+      margin: 40px auto 70px;
+      padding: 0 4px;
+    }
+
+    .pocket-card-band {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-card);
+      border-radius: 28px;
+      padding: 40px 48px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+      box-shadow: 0 4px 20px rgba(35, 59, 49, 0.04);
+      position: relative;
+    }
+
+    @media (max-width: 900px) {
+      .pocket-card-band {
+        grid-template-columns: 1fr;
+        padding: 30px 24px;
+        gap: 24px;
+      }
+    }
+
+    .pocket-text-side {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .pocket-step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      background-color: var(--text-black);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 800;
+      border-radius: 50%;
+      font-family: var(--font-heading);
+    }
+
+    .pocket-headline {
+      font-family: var(--font-heading);
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--primary-deep);
+      line-height: 1.2;
+      letter-spacing: -0.6px;
+    }
+
+    .pocket-desc-line {
+      font-size: 16.5px;
+      color: #556658;
+      font-weight: 500;
+      line-height: 1.6;
+    }
+
+    .pocket-video-side {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #000000;
+      border: 1.5px solid var(--border-card);
+      box-shadow: 0 8px 24px -6px rgba(35, 59, 49, 0.1);
+    }
+
+    .pocket-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .pocket-video-badge {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      background: rgba(20, 45, 31, 0.85);
+      backdrop-filter: blur(6px);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 20px;
+      letter-spacing: 0.3px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      z-index: 3;
+    }
+
+    /* ==================== SECTION 5: US VS. THEM (EXACT REFERENCE UI WITH BRAND COLOURS & FONTS) ==================== */
+    .section-comparison-wrapper {
+      max-width: 860px;
+      margin: 80px auto 70px;
+      padding: 0 16px;
+      text-align: center;
+    }
+
+    .comp-top-badge {
+      display: inline-block;
+      background: var(--primary-deep);
+      color: #FFFFFF;
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      padding: 6px 14px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      text-transform: lowercase;
+    }
+
+    .comp-main-heading {
+      font-family: var(--font-heading);
+      font-size: 42px;
+      font-weight: 800;
+      color: var(--primary-deep);
+      line-height: 1.18;
+      letter-spacing: -0.6px;
+      margin-bottom: 8px;
+    }
+
+    .comp-sub-heading {
+      font-family: var(--font-body);
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+    }
+
+    /* Images Comparison Container (Zero-gap Unified Split Block) */
+    .comp-images-row {
+      position: relative;
+      display: flex;
+      width: 100%;
+      gap: 0;
+      margin-bottom: 24px;
+      align-items: stretch;
+      border-radius: 22px;
+      box-shadow: 0 4px 18px rgba(20, 45, 31, 0.06);
+    }
+
+    .comp-vs-circle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--primary-deep);
+      color: #FFFFFF;
+      font-family: var(--font-heading);
+      font-size: 14px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 3.5px solid #FFFFFF;
+      box-shadow: 0 4px 14px rgba(20, 45, 31, 0.25);
+      z-index: 10;
+    }
+
+    /* Left Card: Smart Gun (Warm Studio Cream Background with Podium) */
+    .comp-img-card-left {
+      flex: 1;
+      position: relative;
+      background: linear-gradient(180deg, #F8F5EE 0%, #EFE8DC 100%);
+      border-radius: 22px 0 0 22px;
+      border: 1.5px solid var(--border-card);
+      border-right: none;
+      padding: 24px 16px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      min-height: 310px;
+    }
+
+    /* 100% Satisfaction Guarantee Gold Scalloped Starburst Badge */
+    .comp-starburst-badge {
+      position: absolute;
+      top: -14px;
+      left: -14px;
+      width: 96px;
+      height: 96px;
+      z-index: 15;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 4px 10px rgba(212, 155, 31, 0.35));
+    }
+
+    .comp-starburst-badge svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .starburst-text {
+      position: relative;
+      z-index: 2;
+      color: var(--primary-deep);
+      font-family: var(--font-body);
+      text-align: center;
+      line-height: 1.1;
+      padding: 4px;
+    }
+
+    .starburst-text-big {
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      display: block;
+    }
+
+    .starburst-text-small {
+      font-size: 8px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      display: block;
+    }
+
+    /* Podium */
+    .comp-podium-wrap {
+      position: relative;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      margin-top: 10px;
+    }
+
+    .comp-product-photo {
+      position: relative;
+      z-index: 3;
+      max-width: 82%;
+      max-height: 190px;
+      object-fit: contain;
+      filter: drop-shadow(0 14px 22px rgba(20, 45, 31, 0.16));
+      margin-bottom: -18px;
+    }
+
+    .comp-cylinder-podium {
+      width: 78%;
+      height: 40px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #E5DFD3 100%);
+      border-radius: 50% / 20px;
+      box-shadow: 0 8px 18px rgba(20, 45, 31, 0.08);
+      position: relative;
+      z-index: 2;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+    }
+
+    /* Right Card: Generic Gun */
+    .comp-img-card-right {
+      flex: 1;
+      position: relative;
+      background: #FFFFFF;
+      border-radius: 0 22px 22px 0;
+      border: 1.5px solid var(--border-card);
+      border-left: 1px solid rgba(232, 226, 216, 0.7);
+      padding: 24px 16px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 310px;
+    }
+
+    .comp-generic-svg {
+      max-width: 85%;
+      max-height: 200px;
+      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.1));
+    }
+
+    /* Pill Comparison Rows (Exact Reference Look: Unified Split Capsule) */
+    .comp-pills-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .comp-pill-row {
+      display: flex;
+      width: 100%;
+      border-radius: 9999px;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(20, 45, 31, 0.08);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      background: #F0ECE4;
+    }
+
+    .comp-pill-row:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(20, 45, 31, 0.14);
+    }
+
+    /* Left Half: Smart Gun (Brand Green Gradient) */
+    .comp-pill-us {
+      flex: 1;
+      background: linear-gradient(90deg, #142D1F 0%, #1F3D2A 50%, #2A583E 100%);
+      padding: 16px 20px 16px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 12px;
+      color: #FFFFFF;
+      font-family: var(--font-body);
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .comp-check-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      color: #142D1F;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    /* Right Half: Generic (Pale Neutral) */
+    .comp-pill-them {
+      flex: 1;
+      background: #F0ECE4;
+      padding: 16px 28px 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 12px;
+      color: #24352B;
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .comp-cross-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #000000;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    /* Bottom Line */
+    .comp-bottom-text {
+      color: var(--problem-terracotta);
+      font-family: var(--font-body);
+      font-size: 16.5px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+
+    /* CTA Button */
+    .comp-cta-button {
+      background: var(--primary-deep);
+      color: #FFFFFF;
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      padding: 18px 40px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(20, 45, 31, 0.22);
+      transition: all 0.2s ease;
+    }
+
+    .comp-cta-button:hover {
+      background: #0B1A12;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(20, 45, 31, 0.3);
+    }
+
+    @media (max-width: 768px) {
+      .comp-main-heading {
+        font-size: 32px;
+      }
+      .comp-pill-us, .comp-pill-them {
+        padding: 12px 14px;
+        font-size: 13px;
+        gap: 8px;
+        line-height: 1.3;
+      }
+      .comp-check-icon, .comp-cross-icon {
+        width: 20px;
+        height: 20px;
+        font-size: 10px;
+      }
+      .comp-starburst-badge {
+        width: 76px;
+        height: 76px;
+        top: -10px;
+        left: -10px;
+      }
+      .starburst-text-big {
+        font-size: 13px;
+      }
+      .starburst-text-small {
+        font-size: 7px;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .comp-img-card-left, .comp-img-card-right {
+        min-height: 220px;
+        padding: 18px 8px 12px;
+      }
+      .comp-product-photo {
+        max-height: 130px;
+      }
+      .comp-cylinder-podium {
+        height: 28px;
+      }
+      .comp-generic-svg {
+        max-height: 130px;
+      }
+      .comp-vs-circle {
+        width: 36px;
+        height: 36px;
+        font-size: 11px;
+        border-width: 2.5px;
+      }
+      .comp-pill-us, .comp-pill-them {
+        padding: 12px 10px;
+        font-size: 12px;
+        gap: 6px;
+      }
+      .comp-check-icon, .comp-cross-icon {
+        width: 18px;
+        height: 18px;
+        font-size: 9px;
+      }
+    }
+
+    /* ==================== SECTION 6: CUSTOMER REVIEWS (MASONRY WALL) ==================== */
+    .section-reviews-wrapper {
+      max-width: 1240px;
+      margin: 80px auto 90px;
+      padding: 0 16px;
+    }
+
+    .reviews-header-center {
+      text-align: center;
+      margin-bottom: 34px;
+    }
+
+    .reviews-eyebrow {
+      display: inline-block;
+      color: var(--problem-terracotta);
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .reviews-headline {
+      font-family: var(--font-heading);
+      font-size: 40px;
+      font-weight: 800;
+      color: var(--primary-deep);
+      line-height: 1.2;
+      letter-spacing: -0.6px;
+      margin-bottom: 12px;
+    }
+
+    .reviews-rating-summary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 22px;
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--primary-deep);
+    }
+
+    .reviews-stars {
+      display: flex;
+      gap: 3px;
+      color: #F6BA33;
+    }
+
+    .reviews-filter-pills {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .review-filter-pill {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-card);
+      border-radius: 20px;
+      padding: 7px 18px;
+      font-family: var(--font-body);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--primary-deep);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .review-filter-pill:hover {
+      border-color: #B2D1BD;
+    }
+
+    .review-filter-pill.active {
+      background: #FF5A36;
+      color: #FFFFFF;
+      border-color: #FF5A36;
+      box-shadow: 0 3px 10px rgba(255, 90, 54, 0.25);
+    }
+
+    /* Masonry Columns */
+    .reviews-masonry-grid {
+      columns: 4 260px;
+      column-gap: 16px;
+      margin-top: 28px;
+    }
+
+    @media (max-width: 1024px) {
+      .reviews-masonry-grid {
+        columns: 3 240px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .reviews-masonry-grid {
+        columns: 2 200px;
+      }
+      .reviews-headline {
+        font-size: 32px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .reviews-masonry-grid {
+        columns: 1;
+      }
+    }
+
+    .review-card-item {
+      break-inside: avoid;
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-card);
+      border-radius: 18px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 10px rgba(20, 45, 31, 0.03);
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .review-card-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(20, 45, 31, 0.07);
+      border-color: #C8DFC0;
+    }
+
+    .review-card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .review-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 800;
+      flex-shrink: 0;
+      letter-spacing: 0.2px;
+    }
+
+    .review-author-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .review-author-name {
+      font-family: var(--font-body);
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--primary-deep);
+    }
+
+    .review-date {
+      font-size: 11.5px;
+      color: var(--text-light);
+      font-weight: 500;
+    }
+
+    .review-stars-row {
+      display: flex;
+      gap: 2px;
+      color: #F6BA33;
+      font-size: 14px;
+    }
+
+    .review-text-content {
+      font-family: var(--font-body);
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #384A3F;
+      font-weight: 450;
+    }
+
+    /* Photo in Review Card */
+    .review-card-item.photo-card {
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .review-photo-media {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      display: block;
+      background: #F3EFE8;
+    }
+
+    .review-photo-caption {
+      padding: 14px 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* ==================== SECTION 7: FAQ (PEOPLE ASKED. WE ANSWERED.) ==================== */
+    .section-faq-wrapper {
+      max-width: 900px;
+      margin: 80px auto 95px;
+      padding: 0 20px;
+    }
+
+    .faq-badge-header-group {
+      margin-bottom: 28px;
+    }
+
+    .faq-step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #142D1F;
+      color: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 800;
+      font-family: var(--font-body);
+      margin-bottom: 14px;
+    }
+
+    .faq-title {
+      font-family: var(--font-heading);
+      font-size: 38px;
+      font-weight: 800;
+      color: var(--primary-deep);
+      line-height: 1.2;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+    }
+
+    .faq-subtitle {
+      font-family: var(--font-body);
+      font-size: 15.5px;
+      color: #556B5D;
+      font-weight: 500;
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .faq-item {
+      background: #EBE5DB;
+      border: 1px solid rgba(20, 45, 31, 0.06);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .faq-item:hover {
+      background: #E3DDD2;
+    }
+
+    .faq-item.open {
+      background: #FFFFFF;
+      border-color: rgba(31, 61, 42, 0.18);
+      box-shadow: 0 4px 18px rgba(20, 45, 31, 0.06);
+    }
+
+    .faq-question-btn {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      cursor: pointer;
+      text-align: left;
+      font-family: var(--font-body);
+      font-size: 16px;
+      font-weight: 600;
+      color: #233B31;
+      transition: color 0.2s ease;
+    }
+
+    .faq-item.open .faq-question-btn {
+      color: var(--primary-deep);
+      font-weight: 700;
+    }
+
+    .faq-icon {
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 400;
+      color: #556B5D;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s ease;
+      flex-shrink: 0;
+      line-height: 1;
+    }
+
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
+      color: var(--problem-terracotta);
+    }
+
+    .faq-answer-panel {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s cubic-bezier(0.16, 1, 0.3, 1), padding 0.3s ease;
+      padding: 0 24px;
+      font-family: var(--font-body);
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: #384A3F;
+    }
+
+    .faq-item.open .faq-answer-panel {
+      max-height: 480px;
+      padding: 0 24px 22px;
+    }
+
+    .faq-answer-panel p {
+      margin-bottom: 8px;
+    }
+
+    .faq-answer-panel p:last-child {
+      margin-bottom: 0;
+    }
+
+    .faq-specs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px 20px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(20, 45, 31, 0.08);
+      font-size: 13.5px;
+    }
+
+    .faq-spec-item strong {
+      color: var(--primary-deep);
+    }
+
+    @media (max-width: 640px) {
+      .section-faq-wrapper {
+        margin: 60px auto 70px;
+        padding: 0 16px;
+      }
+      .faq-title {
+        font-size: 28px;
+      }
+      .faq-question-btn {
+        padding: 15px 18px;
+        font-size: 15px;
+      }
+      .faq-answer-panel {
+        font-size: 14px;
+        padding: 0 18px;
+      }
+      .faq-item.open .faq-answer-panel {
+        padding: 0 18px 18px;
+      }
+      .faq-specs-grid {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+    }
+
+    /* ==================== SECTION 8: FINAL CTA BANNER ==================== */
+    .section-final-cta-wrapper {
+      max-width: 960px;
+      margin: 95px auto 130px;
+      padding: 30px 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .final-cta-headline {
+      font-family: var(--font-heading);
+      font-size: 46px;
+      font-weight: 800;
+      color: var(--primary-deep);
+      line-height: 1.18;
+      letter-spacing: -0.8px;
+      margin-bottom: 22px;
+      max-width: 820px;
+    }
+
+    .final-cta-price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .final-cta-current-price {
+      font-family: var(--font-heading);
+      font-size: 38px;
+      font-weight: 800;
+      color: var(--primary-deep);
+      letter-spacing: -0.5px;
+    }
+
+    .final-cta-mrp {
+      font-family: var(--font-body);
+      font-size: 22px;
+      font-weight: 600;
+      color: #9CA3AF;
+      text-decoration: line-through;
+    }
+
+    .final-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #1F3025;
+      color: #FFFFFF;
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      padding: 15px 44px;
+      border: none;
+      border-radius: 9999px;
+      cursor: pointer;
+      box-shadow: 0 4px 18px rgba(20, 45, 31, 0.2);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .final-cta-btn:hover {
+      background: #142D1F;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 26px rgba(20, 45, 31, 0.3);
+    }
+
+    .final-cta-btn:active {
+      transform: translateY(0);
+    }
+
+    .final-cta-arrow {
+      font-size: 18px;
+      line-height: 1;
+      transition: transform 0.2s ease;
+    }
+
+    .final-cta-btn:hover .final-cta-arrow {
+      transform: translateX(4px);
+    }
+
+    .final-cta-trust-note {
+      margin-top: 20px;
+      font-family: var(--font-body);
+      font-size: 13.5px;
+      color: #6B7D60;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    @media (max-width: 768px) {
+      .section-final-cta-wrapper {
+        margin: 65px auto 95px;
+        padding: 20px 16px;
+      }
+      .final-cta-headline {
+        font-size: 32px;
+      }
+      .final-cta-current-price {
+        font-size: 32px;
+      }
+      .final-cta-mrp {
+        font-size: 19px;
+      }
+      .final-cta-btn {
+        width: 100%;
+        max-width: 320px;
+        padding: 15px 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="product-page-container">
+
+    <!-- ==================== LEFT COLUMN: IMAGE GALLERY ==================== -->
+    <div class="gallery-column">
+      
+      <!-- Main Image Viewport -->
+      <div class="main-image-viewport">
+        <span class="badge-pocket">POCKET-SIZED</span>
+        
+        <!-- Navigation Arrows -->
+        <button class="nav-arrow prev" onclick="prevSlide()" aria-label="Previous Slide">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+
+        <button class="nav-arrow next" onclick="nextSlide()" aria-label="Next Slide">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+
+        <!-- Carousel Slides -->
+        <div class="slider-container" id="sliderContainer">
+          
+          <!-- Slide 1: Main Product Hero View -->
+          <div class="slide active">
+            <svg class="slide-svg" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="bodyGrad" x1="120" y1="120" x2="280" y2="280" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#2D5A42"/>
+                  <stop offset="0.45" stop-color="#1B3829"/>
+                  <stop offset="1" stop-color="#0F241A"/>
+                </linearGradient>
+                <linearGradient id="metallicHead" x1="280" y1="130" x2="350" y2="130" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#E2E8E4"/>
+                  <stop offset="0.5" stop-color="#A5B8AC"/>
+                  <stop offset="1" stop-color="#6F8576"/>
+                </linearGradient>
+                <linearGradient id="accentRing" x1="250" y1="100" x2="265" y2="170" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#FCD34D"/>
+                  <stop offset="0.7" stop-color="#F59E0B"/>
+                  <stop offset="1" stop-color="#B45309"/>
+                </linearGradient>
+                <filter id="shadow1" x="80" y="70" width="270" height="260" filterUnits="userSpaceOnUse">
+                  <feDropShadow dx="6" dy="16" stdDeviation="14" flood-color="#0F241A" flood-opacity="0.22"/>
+                </filter>
+              </defs>
+
+              <!-- Subtle Background radial glow -->
+              <circle cx="200" cy="200" r="160" fill="#F4F8F5"/>
+              <circle cx="200" cy="200" r="120" fill="#EAF3EE"/>
+
+              <g filter="url(#shadow1)">
+                <!-- Handle (Vertical Grip) -->
+                <rect x="135" y="145" width="54" height="150" rx="27" fill="url(#bodyGrad)"/>
+                
+                <!-- Anti-slip grip texture lines -->
+                <path d="M 144 195 Q 162 198 180 195" stroke="#3D6E53" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M 144 215 Q 162 218 180 215" stroke="#3D6E53" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M 144 235 Q 162 238 180 235" stroke="#3D6E53" stroke-width="2.5" stroke-linecap="round"/>
+                
+                <!-- USB-C Port at bottom -->
+                <rect x="151" y="284" width="22" height="6" rx="3" fill="#12251B"/>
+
+                <!-- Motor Housing (Horizontal Barrel) -->
+                <rect x="110" y="100" width="155" height="64" rx="32" fill="url(#bodyGrad)"/>
+                
+                <!-- Back LED Power Ring & Indicator -->
+                <circle cx="126" cy="132" r="14" fill="#142B20"/>
+                <circle cx="126" cy="132" r="7" fill="#4ADE80" opacity="0.9"/>
+                
+                <!-- Luxury Gold Accent Collar -->
+                <rect x="250" y="107" width="10" height="50" rx="4" fill="url(#accentRing)"/>
+                
+                <!-- Head Stem -->
+                <rect x="260" y="117" width="28" height="30" rx="6" fill="#475569"/>
+
+                <!-- Spherical Massage Head -->
+                <circle cx="304" cy="132" r="28" fill="url(#metallicHead)"/>
+                <circle cx="296" cy="122" r="10" fill="#FFFFFF" opacity="0.35"/>
+              </g>
+
+              <!-- Pocket scale indicator -->
+              <rect x="90" y="325" width="220" height="32" rx="16" fill="#FFFFFF" stroke="#E2DCD2"/>
+              <text x="200" y="346" text-anchor="middle" fill="#1E3A2B" font-family="'Plus Jakarta Sans', sans-serif" font-size="12" font-weight="700">Ultra-Compact · 14.5 cm · 190 g</text>
+            </svg>
+          </div>
+
+          <!-- Slide 2: In-Pocket Scale & Portability -->
+          <div class="slide">
+            <svg class="slide-svg" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="200" cy="200" r="160" fill="#F4F8F5"/>
+              <!-- Denim / Trouser Pocket Silhouette -->
+              <path d="M80 80 H320 V260 C320 320 280 350 200 350 C120 350 80 320 80 260 Z" fill="#E6EEF8" stroke="#CBD5E1" stroke-width="2"/>
+              <path d="M110 130 Q200 150 290 130" stroke="#94A3B8" stroke-width="3" stroke-dasharray="6 6"/>
+              
+              <!-- Massage gun peeking out of pocket -->
+              <rect x="160" y="80" width="80" height="150" rx="28" fill="#1E3A2B"/>
+              <circle cx="200" cy="70" r="28" fill="#A5B8AC"/>
+              <rect x="188" y="170" width="24" height="6" rx="3" fill="#F59E0B"/>
+
+              <rect x="100" y="270" width="200" height="42" rx="21" fill="#FFFFFF" stroke="#CBD5E1"/>
+              <text x="200" y="296" text-anchor="middle" fill="#1E3A2B" font-family="'Plus Jakarta Sans', sans-serif" font-size="13" font-weight="800">Fits in Jean Pockets & Bags</text>
+            </svg>
+          </div>
+
+          <!-- Slide 3: 2 Interchangeable Massage Heads -->
+          <div class="slide">
+            <svg class="slide-svg" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="200" cy="200" r="160" fill="#F5F2EB"/>
+              
+              <!-- Head 1: High-Density Ball Head -->
+              <g transform="translate(100, 110)">
+                <circle cx="45" cy="45" r="42" fill="#2E4F3E"/>
+                <circle cx="34" cy="32" r="14" fill="#FFFFFF" opacity="0.3"/>
+                <rect x="33" y="87" width="24" height="30" rx="4" fill="#64748B"/>
+                <text x="45" y="145" text-anchor="middle" fill="#1E3A2B" font-family="'Plus Jakarta Sans', sans-serif" font-size="13" font-weight="700">Round Ball Head</text>
+                <text x="45" y="165" text-anchor="middle" fill="#647369" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="600">Neck, Back & Large Muscles</text>
+              </g>
+
+              <!-- Head 2: Deep Tissue Bullet Head -->
+              <g transform="translate(230, 110)">
+                <path d="M 45 10 C 26 10 20 50 20 75 H 70 C 70 50 64 10 45 10 Z" fill="#F59E0B"/>
+                <rect x="33" y="75" width="24" height="42" rx="4" fill="#64748B"/>
+                <text x="45" y="145" text-anchor="middle" fill="#1E3A2B" font-family="'Plus Jakarta Sans', sans-serif" font-size="13" font-weight="700">Bullet Precision Head</text>
+                <text x="45" y="165" text-anchor="middle" fill="#647369" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="600">Deep Knots, Palms & Soles</text>
+              </g>
+
+              <rect x="80" y="325" width="240" height="34" rx="17" fill="#FFFFFF" stroke="#E2DCD2"/>
+              <text x="200" y="347" text-anchor="middle" fill="#1E3A2B" font-family="'Plus Jakarta Sans', sans-serif" font-size="12" font-weight="800">2 Medical-Grade Silicone Heads Included</text>
+            </svg>
+          </div>
+
+          <!-- Slide 4: Real-time Pressure Sensor Tech -->
+          <div class="slide">
+            <svg class="slide-svg" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="200" cy="200" r="160" fill="#EAF4EE"/>
+              
+              <!-- Smart Pressure Wave Graphic -->
+              <circle cx="200" cy="180" r="85" stroke="#1E3A2B" stroke-width="4" stroke-dasharray="6 6"/>
+              <circle cx="200" cy="180" r="60" stroke="#F5BA33" stroke-width="4"/>
+              <circle cx="200" cy="180" r="35" fill="#1E3A2B"/>
+              <text x="200" y="186" text-anchor="middle" fill="#FFFFFF" font-family="'Plus Jakarta Sans', sans-serif" font-size="14" font-weight="800">SMART SENSOR</text>
+
+              <!-- Speed feedback meters -->
+              <path d="M 120 280 C 160 250 240 250 280 280" stroke="#1E3A2B" stroke-width="8" stroke-linecap="round"/>
+              <path d="M 120 280 C 150 258 200 254 220 258" stroke="#4ADE80" stroke-width="8" stroke-linecap="round"/>
+
+              <rect x="85" y="325" width="230" height="34" rx="17" fill="#FFFFFF" stroke="#E2DCD2"/>
+              <text x="200" y="347" text-anchor="middle" fill="#1E3A2B" font-family="'Plus Jakarta Sans', sans-serif" font-size="12" font-weight="700">Auto-Adapting 1,800 – 3,200 RPM</text>
+            </svg>
+          </div>
+
+          <!-- Slide 5: Whisper Quiet Motor (<38dB) -->
+          <div class="slide">
+            <svg class="slide-svg" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="200" cy="200" r="160" fill="#F8F6F0"/>
+              
+              <!-- Decibel Soundmeter Graphic -->
+              <circle cx="200" cy="170" r="75" fill="#FFFFFF" stroke="#1E3A2B" stroke-width="4"/>
+              <text x="200" y="165" text-anchor="middle" fill="#1E3A2B" font-family="'Plus Jakarta Sans', sans-serif" font-size="34" font-weight="800">&lt;38 dB</text>
+              <text x="200" y="195" text-anchor="middle" fill="#647369" font-family="'Plus Jakarta Sans', sans-serif" font-size="13" font-weight="600">Quieter than a whisper</text>
+
+              <!-- Sound waves -->
+              <path d="M90 170 Q105 140 120 170 T150 170" stroke="#1E3A2B" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <path d="M250 170 Q265 140 280 170 T310 170" stroke="#1E3A2B" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+              <rect x="80" y="325" width="240" height="34" rx="17" fill="#FFFFFF" stroke="#E2DCD2"/>
+              <text x="200" y="347" text-anchor="middle" fill="#1E3A2B" font-family="'Plus Jakarta Sans', sans-serif" font-size="12" font-weight="700">Brushless High-Torque Quiet Motor</text>
+            </svg>
+          </div>
+
+          <!-- Slide 6: What's In the Box (Full Retail Unboxing) -->
+          <div class="slide">
+            <svg class="slide-svg" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="200" cy="200" r="160" fill="#F4F8F5"/>
+              
+              <!-- Premium Packaging Box -->
+              <rect x="80" y="90" width="240" height="190" rx="18" fill="#FFFFFF" stroke="#1E3A2B" stroke-width="3"/>
+              <rect x="95" y="105" width="210" height="160" rx="10" fill="#1E3A2B"/>
+              
+              <!-- Box branding -->
+              <text x="200" y="165" text-anchor="middle" fill="#F6BA33" font-family="'Plus Jakarta Sans', sans-serif" font-size="16" font-weight="800">SMART MASSAGE GUN</text>
+              <text x="200" y="190" text-anchor="middle" fill="#B5CBC0" font-family="'Plus Jakarta Sans', sans-serif" font-size="12" font-weight="600">Retail Box · Gun · 2 Heads · Cable</text>
+
+              <rect x="70" y="325" width="260" height="34" rx="17" fill="#FFFFFF" stroke="#E2DCD2"/>
+              <text x="200" y="347" text-anchor="middle" fill="#1E3A2B" font-family="'Plus Jakarta Sans', sans-serif" font-size="12" font-weight="800">Premium Matte Gift Box Packaging</text>
+            </svg>
+          </div>
+
+        </div>
+
+        <!-- Slide counter badge -->
+        <span class="badge-counter" id="slideCounter">1 / 6</span>
+      </div>
+
+      <!-- Thumbnail Strip -->
+      <div class="thumbnails-track">
+        <div class="thumb-item active" onclick="goToSlide(0)">
+          <svg viewBox="0 0 100 100" fill="none">
+            <rect x="25" y="40" width="18" height="42" rx="9" fill="#1E3A2B"/>
+            <rect x="20" y="28" width="46" height="20" rx="10" fill="#1E3A2B"/>
+            <circle cx="72" cy="38" r="9" fill="#A5B8AC"/>
+          </svg>
+        </div>
+        <div class="thumb-item" onclick="goToSlide(1)">
+          <svg viewBox="0 0 100 100" fill="none">
+            <path d="M25 25 H75 V70 C75 85 65 90 50 90 C35 90 25 85 25 70 Z" fill="#E6EEF8"/>
+            <rect x="42" y="30" width="20" height="38" rx="8" fill="#1E3A2B"/>
+            <circle cx="52" cy="24" r="8" fill="#A5B8AC"/>
+          </svg>
+        </div>
+        <div class="thumb-item" onclick="goToSlide(2)">
+          <svg viewBox="0 0 100 100" fill="none">
+            <circle cx="36" cy="46" r="16" fill="#1E3A2B"/>
+            <path d="M68 28 C60 28 58 46 58 60 H78 C78 46 76 28 68 28 Z" fill="#F59E0B"/>
+            <rect x="30" y="62" width="12" height="14" rx="2" fill="#64748B"/>
+            <rect x="62" y="60" width="12" height="16" rx="2" fill="#64748B"/>
+          </svg>
+        </div>
+        <div class="thumb-item" onclick="goToSlide(3)">
+          <svg viewBox="0 0 100 100" fill="none">
+            <circle cx="50" cy="50" r="30" stroke="#1E3A2B" stroke-width="3" stroke-dasharray="3 3"/>
+            <circle cx="50" cy="50" r="14" fill="#F5BA33"/>
+          </svg>
+        </div>
+        <div class="thumb-item" onclick="goToSlide(4)">
+          <svg viewBox="0 0 100 100" fill="none">
+            <circle cx="50" cy="50" r="30" fill="#F8F6F0" stroke="#1E3A2B" stroke-width="2.5"/>
+            <text x="50" y="55" text-anchor="middle" fill="#1E3A2B" font-family="'Plus Jakarta Sans'" font-size="12" font-weight="800">38dB</text>
+          </svg>
+        </div>
+        <div class="thumb-item" onclick="goToSlide(5)">
+          <svg viewBox="0 0 100 100" fill="none">
+            <rect x="20" y="24" width="60" height="52" rx="6" fill="#1E3A2B"/>
+            <rect x="28" y="32" width="44" height="36" rx="3" fill="#FFFFFF"/>
+            <rect x="36" y="44" width="28" height="12" rx="2" fill="#F5BA33"/>
+          </svg>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ==================== RIGHT COLUMN: DETAILS & ACTIONS ==================== -->
+    <div class="product-info-column">
+      
+      <!-- Top Title & Subtitle -->
+      <div>
+        <div class="title-row">
+          <h1 class="product-title">Smart Massage Gun</h1>
+          <span class="version-tag">2.0</span>
+        </div>
+        <p class="tagline">It's so small that it will fit in your pocket 😜</p>
+      </div>
+
+      <!-- Rating & Reviews -->
+      <div class="rating-row">
+        <div class="star-icons">
+          <!-- 5 Filled Stars -->
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <span>4.4/5 · <span class="reviews-count" onclick="showToast('Customer reviews loading...')">39 reviews</span></span>
+      </div>
+
+      <!-- Description Paragraph -->
+      <p class="description-text">
+        India's most compact power-packed massage gun. A pressure sensor reads how hard you're pushing and adjusts the intensity in real time, with a brushless motor, 2 heads and a body that weighs just 190 g.
+      </p>
+
+      <!-- 4 Key Feature Cards -->
+      <div class="features-grid">
+        
+        <!-- Feature 1: Whisper quiet -->
+        <div class="feature-card">
+          <div class="feature-icon-wrap">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+            </svg>
+          </div>
+          <span class="feature-label">Whisper quiet</span>
+        </div>
+
+        <!-- Feature 2: Auto adjusting speed -->
+        <div class="feature-card">
+          <div class="feature-icon-wrap">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+          </div>
+          <span class="feature-label">Auto adjusting speed</span>
+        </div>
+
+        <!-- Feature 3: Pocket sized -->
+        <div class="feature-card">
+          <div class="feature-icon-wrap">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="5" y="2" width="14" height="20" rx="3"/>
+              <line x1="12" y1="18" x2="12.01" y2="18" stroke-width="3"/>
+            </svg>
+          </div>
+          <span class="feature-label">Pocket sized</span>
+        </div>
+
+        <!-- Feature 4: 2 Massage heads -->
+        <div class="feature-card">
+          <div class="feature-icon-wrap">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="8" cy="8" r="4"/>
+              <circle cx="16" cy="16" r="4"/>
+              <path d="M8 12v4a2 2 0 0 0 2 2h4"/>
+            </svg>
+          </div>
+          <span class="feature-label">2 Massage heads</span>
+        </div>
+
+      </div>
+
+      <!-- Pricing Summary Card -->
+      <div class="price-card">
+        
+        <div class="price-main-row">
+          <span class="current-price" id="displayPrice">₹3,000</span>
+          <span class="mrp-price" id="displayMrp">MRP ₹3,999</span>
+          <span class="discount-pill" id="displayDiscount">25% OFF</span>
+        </div>
+
+        <div class="savings-info" id="displaySavings">You save ₹999 on MRP</div>
+        <div class="taxes-info">Inclusive of all taxes</div>
+
+        <!-- UPI Discount Banner -->
+        <div class="upi-banner">
+          <div class="upi-banner-text">
+            Pay <span id="upiAmount">₹2,700</span> with UPI and save <span id="upiSave">₹300</span>
+          </div>
+          <div class="upi-badge-logo">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="5" width="20" height="14" rx="2"/>
+              <line x1="2" y1="10" x2="22" y2="10"/>
+            </svg>
+            <span>UPI</span>
+          </div>
+        </div>
+
+        <!-- Mini Trust Badges -->
+        <div class="trust-badges-row">
+          <div class="mini-badge">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="1" y="3" width="15" height="13"/>
+              <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/>
+              <circle cx="5.5" cy="18.5" r="2.5"/>
+              <circle cx="18.5" cy="18.5" r="2.5"/>
+            </svg>
+            <span>Free shipping</span>
+          </div>
+
+          <div class="mini-badge">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+            <span>6-month warranty</span>
+          </div>
+
+          <div class="mini-badge">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="19" y1="5" x2="5" y2="19"/>
+              <circle cx="6.5" cy="6.5" r="2.5"/>
+              <circle cx="17.5" cy="17.5" r="2.5"/>
+            </svg>
+            <span>Extra 10% off prepaid</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ==================== BUNDLE & SAVE ==================== -->
+      <div>
+        <div class="bundle-header-divider">
+          <span class="bundle-header-title">Bundle & Save</span>
+        </div>
+
+        <div class="bundles-container" style="margin-top: 14px;">
+          
+          <!-- BUNDLE OPTION 1: 1 GUN -->
+          <div class="bundle-card style-dark selected" id="bundle1" onclick="selectBundle(1)">
+            <div class="bundle-main-row">
+              <div class="bundle-left">
+                <div class="radio-circle"></div>
+                <div class="bundle-titles">
+                  <span class="bundle-name">1 Smart Massage Gun</span>
+                  <span class="bundle-sub">2 heads · charging cable included</span>
+                </div>
+              </div>
+              <div class="bundle-prices">
+                <span class="bundle-price">₹3,000</span>
+                <span class="bundle-mrp">₹3,999</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- BUNDLE OPTION 2: 2 GUNS + FREE GIFT -->
+          <div class="bundle-card style-sage unselected" id="bundle2" onclick="selectBundle(2)">
+            <span class="badge-popular">Popular</span>
+            
+            <div class="bundle-main-row">
+              <div class="bundle-left">
+                <div class="radio-circle"></div>
+                <div class="bundle-titles">
+                  <div class="bundle-name-wrap">
+                    <span class="bundle-name">2 Smart Massage Guns</span>
+                    <span class="pill-discount-yellow">Save extra 15%</span>
+                  </div>
+                  <span class="bundle-sub">One for you, one to gift</span>
+                </div>
+              </div>
+              <div class="bundle-prices">
+                <span class="bundle-price">₹5,100</span>
+                <span class="bundle-mrp">₹6,000</span>
+              </div>
+            </div>
+
+            <!-- Free gift row -->
+            <div class="free-gift-row">
+              <div class="gift-info">
+                <div class="gift-thumbnail">
+                  <!-- Compression Socks Icon -->
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1E3A2B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 3h6v9l5 4a3.5 3.5 0 0 1-5 5L6 14a2 2 0 0 1-1-1.7V5a2 2 0 0 1 2-2z"/>
+                  </svg>
+                </div>
+                <span class="gift-name">Free Compression Socks</span>
+                <span class="gift-badge">FREE</span>
+              </div>
+              <span class="gift-price">₹399</span>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Quantity + Add to Cart -->
+      <div class="actions-row">
+        <div class="quantity-control">
+          <button class="qty-btn" onclick="updateQty(-1)" aria-label="Decrease quantity">−</button>
+          <span class="qty-val" id="qtyCount">1</span>
+          <button class="qty-btn" onclick="updateQty(1)" aria-label="Increase quantity">+</button>
+        </div>
+
+        <button class="btn-add-to-cart" id="btnAddToCart" onclick="addToCart()">
+          <span id="addToCartText">Add to Cart · ₹3,000</span>
+        </button>
+      </div>
+
+      <!-- Buy Now Button -->
+      <button class="btn-buy-now" id="btnBuyNow" onclick="buyNow()">
+        <span id="buyNowText">Buy Now at ₹2,700</span>
+      </button>
+
+      <!-- ==================== SHIPPING & TRUST CARD ==================== -->
+      <div class="shipping-details-card">
+        
+        <!-- 1. Free Shipping -->
+        <div class="shipping-item">
+          <div class="shipping-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="1" y="3" width="15" height="13"/>
+              <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/>
+              <circle cx="5.5" cy="18.5" r="2.5"/>
+              <circle cx="18.5" cy="18.5" r="2.5"/>
+            </svg>
+          </div>
+          <div class="shipping-content">
+            <span class="shipping-title">Free shipping on prepaid orders</span>
+            <span class="shipping-desc">Prepaid orders dispatch within 12 hours. Tracked delivery via Delhivery.</span>
+          </div>
+        </div>
+
+        <!-- 2. Delivery Speed -->
+        <div class="shipping-item">
+          <div class="shipping-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+          </div>
+          <div class="shipping-content">
+            <span class="shipping-title">Delivery in 1–4 business days</span>
+            <span class="shipping-desc">Mumbai 1 day · Maharashtra & metros 2–3 days · other cities 3–4 days</span>
+          </div>
+        </div>
+
+        <!-- 3. Cash on Delivery -->
+        <div class="shipping-item">
+          <div class="shipping-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="5" width="20" height="14" rx="2"/>
+              <line x1="2" y1="10" x2="22" y2="10"/>
+            </svg>
+          </div>
+          <div class="shipping-content">
+            <span class="shipping-title">Cash on Delivery available</span>
+            <span class="shipping-desc">+₹49 COD fee where the courier covers your area. COD dispatches within 36 hours.</span>
+          </div>
+        </div>
+
+        <!-- 4. 6-Month Warranty -->
+        <div class="shipping-item">
+          <div class="shipping-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <polyline points="9 12 11 14 15 10"/>
+            </svg>
+          </div>
+          <div class="shipping-content">
+            <span class="shipping-title">6-month warranty</span>
+            <span class="shipping-desc">Covers manufacturing defects. Returns are accepted for damaged or defective items reported within 48 hours of delivery.</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Payment Gateways Row (Visa, Mastercard, GPay, PhonePe, Paytm) -->
+      <div class="payment-trust-section">
+        <div class="payment-logos-row">
+          
+          <!-- Visa -->
+          <div class="payment-logo-badge">
+            <svg width="42" height="24" viewBox="0 0 48 24" fill="none">
+              <rect width="48" height="24" rx="4" fill="#FFFFFF" stroke="#E2DCD2"/>
+              <text x="24" y="16" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="13" fill="#1A1F71">VISA</text>
+            </svg>
+          </div>
+
+          <!-- Mastercard -->
+          <div class="payment-logo-badge">
+            <svg width="44" height="24" viewBox="0 0 48 24" fill="none">
+              <rect width="48" height="24" rx="4" fill="#FFFFFF" stroke="#E2DCD2"/>
+              <circle cx="20" cy="12" r="7" fill="#EB001B"/>
+              <circle cx="28" cy="12" r="7" fill="#F79E1B" fill-opacity="0.88"/>
+            </svg>
+          </div>
+
+          <!-- Google Pay -->
+          <div class="payment-logo-badge">
+            <svg width="50" height="24" viewBox="0 0 54 24" fill="none">
+              <rect width="54" height="24" rx="4" fill="#FFFFFF" stroke="#E2DCD2"/>
+              <text x="27" y="16" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="11" fill="#4285F4">G Pay</text>
+            </svg>
+          </div>
+
+          <!-- PhonePe -->
+          <div class="payment-logo-badge">
+            <svg width="52" height="24" viewBox="0 0 56 24" fill="none">
+              <rect width="56" height="24" rx="4" fill="#FFFFFF" stroke="#E2DCD2"/>
+              <text x="28" y="16" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="10.5" fill="#5F259F">PhonePe</text>
+            </svg>
+          </div>
+
+          <!-- Paytm -->
+          <div class="payment-logo-badge">
+            <svg width="48" height="24" viewBox="0 0 50 24" fill="none">
+              <rect width="50" height="24" rx="4" fill="#FFFFFF" stroke="#E2DCD2"/>
+              <text x="25" y="16" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="11" fill="#002E6E">Pay<tspan fill="#00BAF2">tm</tspan></text>
+            </svg>
+          </div>
+
+        </div>
+
+        <span class="secure-checkout-caption">Secure checkout</span>
+      </div>
+
+      <!-- ==================== ACCORDIONS ==================== -->
+      <div class="accordions-container">
+        
+        <!-- Accordion 1: What's in the Box -->
+        <div class="accordion-item" id="accordion1">
+          <button class="accordion-header" onclick="toggleAccordion('accordion1')">
+            <span class="accordion-title">What's in the Box</span>
+            <div class="accordion-toggle-btn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </div>
+          </button>
+          <div class="accordion-content">
+            <ul class="accordion-list">
+              <li><span class="bullet-check">✓</span> 1x Smart Massage Gun 2.0 (190 g ultra-light body)</li>
+              <li><span class="bullet-check">✓</span> 1x Medical-Grade Round Ball Massage Head</li>
+              <li><span class="bullet-check">✓</span> 1x Precision Bullet Deep-Tissue Head</li>
+              <li><span class="bullet-check">✓</span> 1x USB-C Fast Charging Cable</li>
+              <li><span class="bullet-check">✓</span> 1x Protective Travel Pouch</li>
+              <li><span class="bullet-check">✓</span> 1x User Manual & Warranty Registration Card</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Accordion 2: How to Use -->
+        <div class="accordion-item" id="accordion2">
+          <button class="accordion-header" onclick="toggleAccordion('accordion2')">
+            <span class="accordion-title">How to Use</span>
+            <div class="accordion-toggle-btn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </div>
+          </button>
+          <div class="accordion-content">
+            <p style="margin-bottom: 8px;"><strong>1. Attach the Head:</strong> Push your desired massage head firmly into the front slot until secure.</p>
+            <p style="margin-bottom: 8px;"><strong>2. Power On:</strong> Press and hold the power button for 2 seconds. The LED ring will glow green.</p>
+            <p style="margin-bottom: 8px;"><strong>3. Smart Pressure Mode:</strong> Gently press onto sore muscles. The built-in pressure sensor will automatically scale RPM from gentle relief to intense deep tissue.</p>
+            <p><strong>4. Power Off:</strong> Press and hold the button for 2 seconds when finished. Wipe clean with a soft dry cloth.</p>
+          </div>
+        </div>
+
+        <!-- Accordion 3: Care & Warranty -->
+        <div class="accordion-item" id="accordion3">
+          <button class="accordion-header" onclick="toggleAccordion('accordion3')">
+            <span class="accordion-title">Care & Warranty</span>
+            <div class="accordion-toggle-btn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </div>
+          </button>
+          <div class="accordion-content">
+            <p style="margin-bottom: 8px;"><strong>6 Months Replacement Warranty:</strong> Every Smart Massage Gun is covered against all manufacturing and motor defects for a full 6 months from the delivery date.</p>
+            <p style="margin-bottom: 8px;"><strong>Cleaning:</strong> Use a slightly damp microfiber towel to wipe the exterior. Never submerge the device in water or apply abrasive chemicals.</p>
+            <p><strong>Battery Health:</strong> Charge every 3 months when stored for long periods to preserve maximum lithium-ion lifespan.</p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ==================== SECOND FOLD: THE PROBLEM ==================== -->
+  <section class="second-fold-wrapper" id="the-problem">
+    
+    <!-- Section Header -->
+    <div class="section-problem-header">
+      <div class="problem-step-badge">1</div>
+      <span class="problem-category">THE PROBLEM</span>
+      <h2 class="problem-headline">Big massage guns can't reach where it hurts.</h2>
+      <p class="problem-subheadline">
+        Heavy, bulky 1.2 kg guns sound powerful on paper — until your arms tire out in 30 seconds, your upper back stays completely unreachable, and the deep ache stays exactly where it was.
+      </p>
+    </div>
+
+    <!-- Content Grid (Video on Left, 4 Pain Points on Right) -->
+    <div class="problem-content-grid">
+      
+      <!-- Video Container -->
+      <div class="problem-video-container">
+        <!-- Floating Status Badge -->
+        <div class="video-overlay-badge">
+          <span class="live-dot"></span>
+          <span>The Heavy Gun Struggle</span>
+        </div>
+
+        <video id="problemVideo" autoplay muted loop playsinline preload="auto">
+          <source src="download.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+
+        <!-- Custom Controls Overlay -->
+        <div class="video-controls-overlay">
+          <!-- Audio Toggle Button -->
+          <button class="video-ctrl-btn" id="soundBtn" onclick="toggleVideoSound()" title="Toggle Mute / Unmute" aria-label="Toggle Sound">
+            <svg id="soundIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+              <line x1="23" y1="9" x2="17" y2="15"/>
+              <line x1="17" y1="9" x2="23" y2="15"/>
+            </svg>
+          </button>
+
+          <!-- Play/Pause Button -->
+          <button class="video-ctrl-btn" id="playBtn" onclick="toggleVideoPlay()" title="Play / Pause" aria-label="Play or Pause">
+            <svg id="playIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="6" y="4" width="4" height="16"/>
+              <rect x="14" y="4" width="4" height="16"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- 4 Pain Points List -->
+      <div class="pain-points-list">
+        
+        <!-- Card 1 -->
+        <div class="pain-card">
+          <div class="pain-emoji-wrap">😣</div>
+          <div class="pain-body">
+            <span class="pain-target-tag">Upper Back & Traps</span>
+            <p class="pain-quote">"Shoulder dukh raha hai — par wahan tak haath hi nahi pahunchta"</p>
+            <span class="pain-subtext">Heavy angle aur 1.2 kg weight backward reach karte hi neck aur trap muscles pe उल्टा strain badha deta hai.</span>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="pain-card">
+          <div class="pain-emoji-wrap">😫</div>
+          <div class="pain-body">
+            <span class="pain-target-tag">Tired Legs & Calves</span>
+            <p class="pain-quote">"Pair aur calves mein din bhar ka dard"</p>
+            <span class="pain-subtext">Aggressive, heavy motors bina pressure-sensing ke bone pe violent hit karti hain instead of gentle lactic acid release.</span>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="pain-card">
+          <div class="pain-emoji-wrap">🥱</div>
+          <div class="pain-body">
+            <span class="pain-target-tag">Lower Back Spasm</span>
+            <p class="pain-quote">"Lower back — heavy gun pakad ke 30 sec mein haath thak jaata hai"</p>
+            <span class="pain-subtext">Lower back press karte-karte wrist aur biceps exhaust ho jaate hain. Massage lena khud ek thaka dene wala workout ban jaata hai.</span>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="pain-card">
+          <div class="pain-emoji-wrap">🎒</div>
+          <div class="pain-body">
+            <span class="pain-target-tag">Zero Portability</span>
+            <p class="pain-quote">"Itna bada hai ki bag mein le ja hi nahi sakte"</p>
+            <span class="pain-subtext">Briefcase-size packaging na gym bag mein aati hai na office drawer mein. End mein cupboard mein dhool khati rehti hai.</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Bottom Bridge / Insight Callout -->
+    <div class="problem-footer-note">
+      <div class="footer-note-icon">💡</div>
+      <div class="footer-note-text">
+        <strong>The Real Problem:</strong> A massage gun is totally useless if you can't reach the knot or hold it comfortably. That's why <strong>Smart Massage Gun 2.0</strong> delivers 3,200 RPM deep-tissue percussive therapy in a pocket-sized <strong>190 g body</strong> you can reach anywhere with one hand.
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ==================== TRANSITION BANNER ==================== -->
+  <div class="smartgun-transition-banner">
+    <span class="arrow-icon">↓</span>
+    <span>Smart Gun: pocket-size, 190 g — reaches every spot with one hand</span>
+    <span class="arrow-icon">↓</span>
+  </div>
+
+  <!-- ==================== SECTION 2: THE SOLUTION (VIDEO CAROUSEL) ==================== -->
+  <section class="section-solution-wrapper" id="the-solution">
+    
+    <!-- Solution Header -->
+    <div class="solution-header-row">
+      <div class="solution-header-left">
+        <div class="problem-step-badge">2</div>
+        <span class="solution-category">THE SOLUTION — RIGHT BELOW THE PROBLEM</span>
+        <h2 class="solution-headline">Where does it hurt? Use it anywhere.</h2>
+        <p class="solution-subheadline">
+          Light enough to reach every spot yourself — each tile is a looping clip of real relief on that body part.
+        </p>
+      </div>
+
+      <!-- Arrow Navigation Controls -->
+      <div class="carousel-nav-btns">
+        <button class="carousel-arrow-btn" id="prevCardBtn" onclick="scrollSolutionTrack(-1)" aria-label="Previous body part">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"/>
+          </svg>
+        </button>
+        <button class="carousel-arrow-btn" id="nextCardBtn" onclick="scrollSolutionTrack(1)" aria-label="Next body part">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Carousel Track Container -->
+    <div class="solution-carousel-container">
+      <div class="solution-carousel-track" id="solutionTrack">
+        
+        <!-- Tile 1: Neck -->
+        <div class="body-part-card" onclick="toggleCardPlayback(this)">
+          <video class="card-video" autoplay muted loop playsinline preload="metadata">
+            <source src="ig.mp4" type="video/mp4">
+          </video>
+          <div class="card-gradient-top"></div>
+          <span class="card-top-tag">Cervical Relief</span>
+          <div class="card-sound-indicator">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            </svg>
+          </div>
+          <div class="card-gradient-bottom"></div>
+          <div class="card-info-content">
+            <div class="card-title-row">
+              <span class="play-arrow-icon">▶</span>
+              <h3 class="card-body-name">Neck</h3>
+            </div>
+            <p class="card-benefit-text">Releases stiff desk neck & tension headaches in 60s.</p>
+          </div>
+        </div>
+
+        <!-- Tile 2: Shoulders -->
+        <div class="body-part-card" onclick="toggleCardPlayback(this)">
+          <video class="card-video" autoplay muted loop playsinline preload="metadata">
+            <source src="ig.mp4" type="video/mp4">
+          </video>
+          <div class="card-gradient-top"></div>
+          <span class="card-top-tag">Traps & Knots</span>
+          <div class="card-sound-indicator">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            </svg>
+          </div>
+          <div class="card-gradient-bottom"></div>
+          <div class="card-info-content">
+            <div class="card-title-row">
+              <span class="play-arrow-icon">▶</span>
+              <h3 class="card-body-name">Shoulders</h3>
+            </div>
+            <p class="card-benefit-text">Melts stubborn upper knots without awkward arm twisting.</p>
+          </div>
+        </div>
+
+        <!-- Tile 3: Upper back -->
+        <div class="body-part-card" onclick="toggleCardPlayback(this)">
+          <video class="card-video" autoplay muted loop playsinline preload="metadata">
+            <source src="ig.mp4" type="video/mp4">
+          </video>
+          <div class="card-gradient-top"></div>
+          <span class="card-top-tag">Between Blades</span>
+          <div class="card-sound-indicator">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            </svg>
+          </div>
+          <div class="card-gradient-bottom"></div>
+          <div class="card-info-content">
+            <div class="card-title-row">
+              <span class="play-arrow-icon">▶</span>
+              <h3 class="card-body-name">Upper back</h3>
+            </div>
+            <p class="card-benefit-text">Effortlessly reaches tight spots between shoulder blades.</p>
+          </div>
+        </div>
+
+        <!-- Tile 4: Lower back -->
+        <div class="body-part-card" onclick="toggleCardPlayback(this)">
+          <video class="card-video" autoplay muted loop playsinline preload="metadata">
+            <source src="ig.mp4" type="video/mp4">
+          </video>
+          <div class="card-gradient-top"></div>
+          <span class="card-top-tag">Lumbar Release</span>
+          <div class="card-sound-indicator">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            </svg>
+          </div>
+          <div class="card-gradient-bottom"></div>
+          <div class="card-info-content">
+            <div class="card-title-row">
+              <span class="play-arrow-icon">▶</span>
+              <h3 class="card-body-name">Lower back</h3>
+            </div>
+            <p class="card-benefit-text">One-handed reach eases sitting stiffness & spine pressure.</p>
+          </div>
+        </div>
+
+        <!-- Tile 5: Calves -->
+        <div class="body-part-card" onclick="toggleCardPlayback(this)">
+          <video class="card-video" autoplay muted loop playsinline preload="metadata">
+            <source src="ig.mp4" type="video/mp4">
+          </video>
+          <div class="card-gradient-top"></div>
+          <span class="card-top-tag">Lactic Flush</span>
+          <div class="card-sound-indicator">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            </svg>
+          </div>
+          <div class="card-gradient-bottom"></div>
+          <div class="card-info-content">
+            <div class="card-title-row">
+              <span class="play-arrow-icon">▶</span>
+              <h3 class="card-body-name">Calves</h3>
+            </div>
+            <p class="card-benefit-text">Smart sensor cushions against bone while flushing muscle fatigue.</p>
+          </div>
+        </div>
+
+        <!-- Tile 6: Feet -->
+        <div class="body-part-card" onclick="toggleCardPlayback(this)">
+          <video class="card-video" autoplay muted loop playsinline preload="metadata">
+            <source src="ig.mp4" type="video/mp4">
+          </video>
+          <div class="card-gradient-top"></div>
+          <span class="card-top-tag">Plantar Care</span>
+          <div class="card-sound-indicator">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            </svg>
+          </div>
+          <div class="card-gradient-bottom"></div>
+          <div class="card-info-content">
+            <div class="card-title-row">
+              <span class="play-arrow-icon">▶</span>
+              <h3 class="card-body-name">Feet</h3>
+            </div>
+            <p class="card-benefit-text">High-precision percussion soothes tired soles & arches.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Dots Pagination Indicator -->
+    <div class="carousel-dots-container" id="solutionDots">
+      <span class="carousel-dot active" onclick="scrollCardToIndex(0)"></span>
+      <span class="carousel-dot" onclick="scrollCardToIndex(1)"></span>
+      <span class="carousel-dot" onclick="scrollCardToIndex(2)"></span>
+      <span class="carousel-dot" onclick="scrollCardToIndex(3)"></span>
+      <span class="carousel-dot" onclick="scrollCardToIndex(4)"></span>
+      <span class="carousel-dot" onclick="scrollCardToIndex(5)"></span>
+    </div>
+
+  </section>
+
+  <!-- ==================== SECTION 3: THREE STEPS ROUTINE ==================== -->
+  <section class="section-routine-wrapper" id="three-steps-routine">
+    
+    <!-- Centered Header -->
+    <div class="routine-header-center">
+      <span class="routine-category">SIMPLE BY DESIGN</span>
+      <h2 class="routine-headline">Three steps. That's your routine.</h2>
+      <p class="routine-subheadline">
+        No complicated setup. Take it along, switch it on and use it where your muscles need attention.
+      </p>
+    </div>
+
+    <!-- 3 Cards Grid -->
+    <div class="routine-steps-grid">
+      
+      <!-- Step 01 -->
+      <div class="step-card">
+        <div class="step-media-container">
+          <span class="step-number-badge">01</span>
+          <video class="step-video" autoplay muted loop playsinline preload="metadata">
+            <source src="download.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+        <div class="step-content-body">
+          <h3 class="step-card-title">Small enough to take along</h3>
+          <p class="step-card-desc">
+            At just 190 g, Smart Gun is designed to fit into the rhythm of your day.
+          </p>
+        </div>
+      </div>
+
+      <!-- Step 02 -->
+      <div class="step-card">
+        <div class="step-media-container">
+          <span class="step-number-badge">02</span>
+          <video class="step-video" autoplay muted loop playsinline preload="metadata">
+            <source src="download.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+        <div class="step-content-body">
+          <h3 class="step-card-title">Press and switch on</h3>
+          <p class="step-card-desc">
+            Press and hold the top button to start. The pressure sensor adjusts intensity as you press.
+          </p>
+        </div>
+      </div>
+
+      <!-- Step 03 -->
+      <div class="step-card">
+        <div class="step-media-container">
+          <span class="step-number-badge">03</span>
+          <video class="step-video" autoplay muted loop playsinline preload="metadata">
+            <source src="download.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+        <div class="step-content-body">
+          <h3 class="step-card-title">Move over the muscle</h3>
+          <p class="step-card-desc">
+            Choose the suitable head and move slowly over the muscle area. Keep away from the spine and bony areas.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ==================== SECTION 4: FITS IN YOUR POCKET ==================== -->
+  <section class="section-pocket-wrapper" id="fits-in-pocket">
+    <div class="pocket-card-band">
+      
+      <!-- Left Content -->
+      <div class="pocket-text-side">
+        <div class="pocket-step-badge">4</div>
+        <h2 class="pocket-headline">Fits in your pocket. Seriously.</h2>
+        <p class="pocket-desc-line">
+          190 g — lighter than an iPhone 17 Pro (206 g). Carry it to office, gym, flights.
+        </p>
+      </div>
+
+      <!-- Right Video -->
+      <div class="pocket-video-side">
+        <video class="pocket-video step-video" autoplay muted loop playsinline preload="metadata">
+          <source src="download.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+        <div class="pocket-video-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="5" y="2" width="14" height="20" rx="3"/>
+            <line x1="12" y1="18" x2="12.01" y2="18"/>
+          </svg>
+          <span>Ultra-Portable · 190 g</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 5: US VS. THEM (EXACT REFERENCE UI) ==================== -->
+  <section class="section-comparison-wrapper" id="the-compact-difference">
+    
+    <!-- Top Pill Badge -->
+    <span class="comp-top-badge">us vs. them</span>
+    
+    <!-- Editorial Headline -->
+    <h2 class="comp-main-heading">Massage upgrade like no other</h2>
+    
+    <!-- Subtitle -->
+    <p class="comp-sub-heading">Smart Gun - regular massage gun</p>
+
+    <!-- Visuals Comparison Row with VS. Circle & Podium -->
+    <div class="comp-images-row">
+      <div class="comp-vs-circle">VS.</div>
+
+      <!-- Left Card: Smart Gun on 3D Podium with Gold Scalloped Sticker -->
+      <div class="comp-img-card-left">
+        <!-- 16-point Scalloped Starburst Badge -->
+        <div class="comp-starburst-badge">
+          <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="goldBurstGrad" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FFDA73"/>
+                <stop offset="0.5" stop-color="#F6BA33"/>
+                <stop offset="1" stop-color="#D49B1F"/>
+              </linearGradient>
+            </defs>
+            <polygon points="50,2 62,14 78,8 83,24 98,27 94,44 104,56 94,68 98,85 83,88 78,104 62,98 50,110 38,98 22,104 17,88 2,85 6,68 -4,56 6,44 2,27 17,24 22,8 38,14" fill="url(#goldBurstGrad)"/>
+          </svg>
+          <div class="starburst-text">
+            <span class="starburst-text-big">100%</span>
+            <span class="starburst-text-small">Satisfaction</span>
+            <span class="starburst-text-small">Guarantee</span>
+          </div>
+        </div>
+
+        <!-- Product Sitting on Cylindrical Podium -->
+        <div class="comp-podium-wrap">
+          <img src="tpc-gun-mid.png" alt="Smart Massage Gun" class="comp-product-photo">
+          <div class="comp-cylinder-podium"></div>
+        </div>
+      </div>
+
+      <!-- Right Card: Generic Massage Gun -->
+      <div class="comp-img-card-right">
+        <!-- Realistic Full-size Generic Massage Gun -->
+        <svg class="comp-generic-svg" viewBox="0 0 320 250" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="heavyGreyBody" x1="90" y1="40" x2="270" y2="220" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#D1D5DB"/>
+              <stop offset="0.4" stop-color="#9CA3AF"/>
+              <stop offset="1" stop-color="#6B7280"/>
+            </linearGradient>
+            <linearGradient id="heavyBlackHead" x1="30" y1="50" x2="110" y2="110" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#4B5563"/>
+              <stop offset="1" stop-color="#111827"/>
+            </linearGradient>
+          </defs>
+          <!-- Saucer / Shadow beneath -->
+          <ellipse cx="160" cy="225" rx="110" ry="16" fill="#000000" opacity="0.06"/>
+          <!-- Barrel -->
+          <rect x="110" y="55" width="168" height="70" rx="20" fill="url(#heavyGreyBody)"/>
+          <rect x="180" y="70" width="75" height="18" rx="6" fill="#E5E7EB" opacity="0.6"/>
+          <!-- Handle -->
+          <rect x="186" y="105" width="64" height="115" rx="18" fill="url(#heavyGreyBody)"/>
+          <!-- Neck Stem -->
+          <rect x="85" y="77" width="30" height="26" rx="4" fill="#374151"/>
+          <!-- Heavy Rubber Ball -->
+          <circle cx="66" cy="90" r="34" fill="url(#heavyBlackHead)"/>
+          <circle cx="58" cy="80" r="10" fill="#9CA3AF" opacity="0.35"/>
+        </svg>
+      </div>
+
+    </div>
+
+    <!-- 5 Signature Pill Comparison Rows -->
+    <div class="comp-pills-list">
+      
+      <!-- Row 1 -->
+      <div class="comp-pill-row">
+        <div class="comp-pill-us">
+          <span>190 g, fits in your pocket</span>
+          <span class="comp-check-icon">✓</span>
+        </div>
+        <div class="comp-pill-them">
+          <span class="comp-cross-icon">✕</span>
+          <span>larger body, not pocket-friendly</span>
+        </div>
+      </div>
+
+      <!-- Row 2 -->
+      <div class="comp-pill-row">
+        <div class="comp-pill-us">
+          <span>one-handed, compact handling</span>
+          <span class="comp-check-icon">✓</span>
+        </div>
+        <div class="comp-pill-them">
+          <span class="comp-cross-icon">✕</span>
+          <span>can be harder to position solo</span>
+        </div>
+      </div>
+
+      <!-- Row 3 -->
+      <div class="comp-pill-row">
+        <div class="comp-pill-us">
+          <span>whisper quiet at 40 dB</span>
+          <span class="comp-check-icon">✓</span>
+        </div>
+        <div class="comp-pill-them">
+          <span class="comp-cross-icon">✕</span>
+          <span>noise varies by model (often loud)</span>
+        </div>
+      </div>
+
+      <!-- Row 4 -->
+      <div class="comp-pill-row">
+        <div class="comp-pill-us">
+          <span>pressure-adaptive sensing</span>
+          <span class="comp-check-icon">✓</span>
+        </div>
+        <div class="comp-pill-them">
+          <span class="comp-cross-icon">✕</span>
+          <span>controls vary by model</span>
+        </div>
+      </div>
+
+      <!-- Row 5 -->
+      <div class="comp-pill-row">
+        <div class="comp-pill-us">
+          <span>easy to carry for everyday use</span>
+          <span class="comp-check-icon">✓</span>
+        </div>
+        <div class="comp-pill-them">
+          <span class="comp-cross-icon">✕</span>
+          <span>often needs more bag space</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Bottom Takeaway Line -->
+    <p class="comp-bottom-text">
+      Smart Gun goes where your day goes: at your desk, after a walk or while travelling...
+    </p>
+
+    <!-- Black CTA Button -->
+    <button class="comp-cta-button" onclick="scrollToPurchase()">
+      TRY SMART GUN RISK-FREE
+    </button>
+
+  </section>
+
+  <!-- ==================== SECTION 6: CUSTOMER REVIEWS (MASONRY WALL) ==================== -->
+  <section class="section-reviews-wrapper" id="customer-reviews">
+    
+    <!-- Centered Header -->
+    <div class="reviews-header-center">
+      <span class="reviews-eyebrow">REAL CUSTOMERS · REAL RESULTS</span>
+      <h2 class="reviews-headline">Loved by people who move</h2>
+      
+      <!-- Rating Summary -->
+      <div class="reviews-rating-summary">
+        <div class="reviews-stars">
+          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+        </div>
+        <span><strong>4.8</strong> &nbsp;·&nbsp; based on <strong>20+</strong> verified reviews</span>
+      </div>
+
+      <!-- Filter Pills -->
+      <div class="reviews-filter-pills">
+        <button class="review-filter-pill active" onclick="filterReviews('all', this)">All</button>
+        <button class="review-filter-pill" onclick="filterReviews('photo', this)">With photos</button>
+        <button class="review-filter-pill" onclick="filterReviews('5', this)">5 ★</button>
+        <button class="review-filter-pill" onclick="filterReviews('4', this)">4 ★</button>
+      </div>
+    </div>
+
+    <!-- Masonry Grid -->
+    <div class="reviews-masonry-grid" id="reviewsMasonry">
+
+      <!-- Column 1 Items -->
+      <div class="review-card-item" data-stars="4">
+        <div class="review-card-header">
+          <div class="review-avatar" style="background:#C27838;">PS</div>
+          <div class="review-author-meta">
+            <span class="review-author-name">Pooja Somani</span>
+            <span class="review-date">5 weeks ago</span>
+          </div>
+        </div>
+        <div class="review-stars-row">
+          <span>★</span><span>★</span><span>★</span><span>★</span><span style="color:#D1D5DB;">★</span>
+        </div>
+        <p class="review-text-content">
+          Brought it for my desk fatigue and calves. It's surprisingly solid for such a small gun. Grip is comfortable and noise level is low enough to use while on a zoom call.
+        </p>
+      </div>
+
+      <div class="review-card-item" data-stars="5">
+        <div class="review-card-header">
+          <div class="review-avatar" style="background:#E05A47;">AB</div>
+          <div class="review-author-meta">
+            <span class="review-author-name">Avit Bhai</span>
+            <span class="review-date">3 months ago</span>
+          </div>
+        </div>
+        <div class="review-stars-row">
+          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+        </div>
+        <p class="review-text-content">
+          I ordered this Smart Gun all the way from Srinagar, Kashmir, and I'm extremely happy with my purchase. I often had pain and tiredness in my legs, and having this pocket gun on hand relieved it immediately. Zero hand strain!
+        </p>
+      </div>
+
+      <div class="review-card-item" data-stars="5">
+        <div class="review-card-header">
+          <div class="review-avatar" style="background:#A8483B;">VH</div>
+          <div class="review-author-meta">
+            <span class="review-author-name">Vivek Humnabadkar</span>
+            <span class="review-date">3 months ago</span>
+          </div>
+        </div>
+        <div class="review-stars-row">
+          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+        </div>
+        <p class="review-text-content">
+          Very nice product! Compact size makes it so easy to carry to the gym and work. Motor has serious punch despite the small form factor.
+        </p>
+      </div>
+
+      <div class="review-card-item" data-stars="5">
+        <div class="review-card-header">
+          <div class="review-avatar" style="background:#4E8765;">C</div>
+          <div class="review-author-meta">
+            <span class="review-author-name">Customer</span>
+            <span class="review-date">3 months ago</span>
+          </div>
+        </div>
+        <div class="review-stars-row">
+          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+        </div>
+        <p class="review-text-content">
+          I have bought it for my parents. And they are very happy using this product. The 190 g weight means they can use it without their arms getting tired.
+        </p>
+      </div>
+
+      <div class="review-card-item" data-stars="5">
+        <div class="review-card-header">
+          <div class="review-avatar" style="background:#BD6A3E;">MS</div>
+          <div class="review-author-meta">
+            <span class="review-author-name">Manjit Singh</span>
+            <span class="review-date">3 months ago</span>
+          </div>
+        </div>
+        <div class="review-stars-row">
+          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+        </div>
+        <p class="review-text-content">
+          Ekdum mast. Back ke un reachable spots pe bina kisi ki help ke aasaani se use ho jaata hai. Very high quality finish.
+        </p>
+      </div>
+
+      <div class="review-card-item" data-stars="5">
+        <div class="review-card-header">
+          <div class="review-avatar" style="background:#E65100;">TT</div>
+          <div class="review-author-meta">
+            <span class="review-author-name">Tushar Telang</span>
+            <span class="review-date">4 months ago</span>
+          </div>
+        </div>
+        <div class="review-stars-row">
+          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+        </div>
+        <p class="review-text-content">
+          Very useful and satisfied. Fits easily in pocket and does what big heavy massage guns do without any fuss.
+        </p>
+      </div>
+
+      <div class="review-card-item" data-stars="5">
+        <div class="review-card-header">
+          <div class="review-avatar" style="background:#142D1F;">AM</div>
+          <div class="review-author-meta">
+            <span class="review-author-name">Anjali Mishra</span>
+            <span class="review-date">4 months ago</span>
+          </div>
+        </div>
+        <div class="review-stars-row">
+          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+        </div>
+        <p class="review-text-content">
+          Sabse achhi baat iss gun ki portability hai. Wireless hai toh kahin bhi le jao. Heat aur deep muscle relief dono milta hai, daily use kar rahi hu pairs ke liye. Thoda aur battery backup hota toh 6 star deta high mode pe.
+        </p>
+      </div>
+
+      <div class="review-card-item" data-stars="4">
+        <div class="review-card-header">
+          <div class="review-avatar" style="background:#5C6B73;">MV</div>
+          <div class="review-author-meta">
+            <span class="review-author-name">Manish Verma</span>
+            <span class="review-date">4 months ago</span>
+          </div>
+        </div>
+        <div class="review-stars-row">
+          <span>★</span><span>★</span><span>★</span><span>★</span><span style="color:#D1D5DB;">★</span>
+        </div>
+        <p class="review-text-content">
+          Product compact aur portable hai isme koi doubt nahi. Heat aur pressure sensor kaam kar raha hai pairon ke liye. Calves made muscular hain toh 3rd speed setting pe mast feel hota hai.
+        </p>
+      </div>
+
+      <!-- Column 2 Items -->
+      <div class="review-card-item" data-stars="5">
+        <div class="review-card-header">
+          <div class="review-avatar" style="background:#1B4332;">SR</div>
+          <div class="review-author-meta">
+            <span class="review-author-name">Shamik Ramnani</span>
+            <span class="review-date">4 months ago</span>
+          </div>
+        </div>
+        <div class="review-stars-row">
+          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+        </div>
+        <p class="review-text-content">
+          Maa ke liye liya tha, unhe bohot pasand aaya. Compact aur light dono milta hai. Bada gun unse pakda nahi jaata tha, yeh ek haath se hi aaram se use kar leti hain. Paisa vasool!
+        </p>
+      </div>
+
+      <!-- Photo Card 1 -->
+      <div class="review-card-item photo-card" data-stars="5">
+        <img class="review-photo-media" src="customer-review-photo-2.jpg" alt="Customer using Smart Gun" loading="lazy">
+        <div class="review-photo-caption">
+          <div class="review-card-header">
+            <div class="review-avatar" style="background:#1B4332; width:30px; height:30px; font-size:11px;">SR</div>
+            <div class="review-author-meta">
+              <span class="review-author-name" style="font-size:13px;">Shamik R. <span style="color:#2E7D32; font-size:11px;">✓ Verified</span></span>
+              <span class="review-date">4 months ago</span>
+            </div>
+          </div>
+          <div class="review-stars-row" style="font-size:12px;">
+            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+          </div>
+          <p class="review-text-content" style="font-size:12.5px;">
+            "Fits comfortably around calves and legs. Instant soreness relief after long work hours."
+          </p>
+        </div>
+      </div>
+
+      <div class="review-card-item" data-stars="5">
+        <div class="review-card-header">
+          <div class="review-avatar" style="background:#2D547B;">DJ</div>
+          <div class="review-author-meta">
+            <span class="review-author-name">Deepak Joshi</span>
+            <span class="review-date">5 months ago</span>
+          </div>
+        </div>
+        <div class="review-stars-row">
+          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+        </div>
+        <p class="review-text-content">
+          Pehle ek puraana massager tha jo bistar ke bagal pada rehta tha kyuki bhaari tha. Yeh itna halka hai ki office bag me rehta hai aur desk pe baith kar hi use kar lete hain. Battery backup ek baar charge par kai din chalti hai.
+        </p>
+      </div>
+
+      <!-- Photo Card 2 -->
+      <div class="review-card-item photo-card" data-stars="5">
+        <img class="review-photo-media" src="customer-review-photo-4.jpg" alt="Customer relaxing with massager" loading="lazy">
+        <div class="review-photo-caption">
+          <div class="review-card-header">
+            <div class="review-avatar" style="background:#2D547B; width:30px; height:30px; font-size:11px;">DJ</div>
+            <div class="review-author-meta">
+              <span class="review-author-name" style="font-size:13px;">Deepak J. <span style="color:#2E7D32; font-size:11px;">✓ Verified</span></span>
+              <span class="review-date">5 months ago</span>
+            </div>
+          </div>
+          <div class="review-stars-row" style="font-size:12px;">
+            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+          </div>
+          <p class="review-text-content" style="font-size:12.5px;">
+            "Evening sofa routine. 10 minutes session and leg heaviness is gone."
+          </p>
+        </div>
+      </div>
+
+      <div class="review-card-item" data-stars="5">
+        <div class="review-card-header">
+          <div class="review-avatar" style="background:#D85A32;">KB</div>
+          <div class="review-author-meta">
+            <span class="review-author-name">Karan Bhatia</span>
+            <span class="review-date">5 months ago</span>
+          </div>
+        </div>
+        <div class="review-stars-row">
+          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+        </div>
+        <p class="review-text-content">
+          Mast cheez hai, din bhar khade rehne ke baad pairon me jaan aa jaati hai isse. Heat aur percussive pulse ka combo badhiya hai. Wireless hone se kahin bhi le jao, shop pe bhi rakhta hu kabhi kabhi.
+        </p>
+      </div>
+
+      <!-- Column 3 Items -->
+      <div class="review-card-item" data-stars="5">
+        <div class="review-card-header">
+          <div class="review-avatar" style="background:#4B7F52;">PA</div>
+          <div class="review-author-meta">
+            <span class="review-author-name">Pooja Agarwal</span>
+            <span class="review-date">6 months ago</span>
+          </div>
+        </div>
+        <div class="review-stars-row">
+          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+        </div>
+        <p class="review-text-content">
+          Saas sasur ke liye liya tha. Unke dono pairon me jalan aur bhaaripan rehta tha. Ab TV dekhte hue khud aasaani se use kar lete hain. Silent motor hai toh koi shor bhi nahi. Poora parivaar khush hai!
+        </p>
+      </div>
+
+      <div class="review-card-item" data-stars="5">
+        <div class="review-card-header">
+          <div class="review-avatar" style="background:#A06733;">MA</div>
+          <div class="review-author-meta">
+            <span class="review-author-name">Mohit Agarwal</span>
+            <span class="review-date">6 months ago</span>
+          </div>
+        </div>
+        <div class="review-stars-row">
+          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+        </div>
+        <p class="review-text-content">
+          Mai factory me supervisor hu, 10-12 ghanta khada rehna padta hai. Pairon ka dard normal ho gaya tha life ka hissa. Yeh massager mil gaya toh ab shaam ko aake 5 min chala leta hu, instant thakan door ho jaati hai.
+        </p>
+      </div>
+
+      <div class="review-card-item" data-stars="5">
+        <div class="review-card-header">
+          <div class="review-avatar" style="background:#6B4C7D;">SN</div>
+          <div class="review-author-meta">
+            <span class="review-author-name">Shruti Nair</span>
+            <span class="review-date">6 months ago</span>
+          </div>
+        </div>
+        <div class="review-stars-row">
+          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+        </div>
+        <p class="review-text-content">
+          My parents had one of those bulky guns that needed two hands, a separate case, and too much effort, so it lived in a cupboard. This is the opposite — pick up with one hand and press a button. I bought two!
+        </p>
+      </div>
+
+      <div class="review-card-item" data-stars="4">
+        <div class="review-card-header">
+          <div class="review-avatar" style="background:#554971;">SG</div>
+          <div class="review-author-meta">
+            <span class="review-author-name">Surinder G</span>
+            <span class="review-date">6 months ago</span>
+          </div>
+        </div>
+        <div class="review-stars-row">
+          <span>★</span><span>★</span><span>★</span><span>★</span><span style="color:#D1D5DB;">★</span>
+        </div>
+        <p class="review-text-content">
+          Theek thaak product nahi, best product hai. Heat aur massage dono kaam karte hain, daily gym ke baad calf pe use karta hu. Build quality achhi hai, paisa vasool!
+        </p>
+      </div>
+
+      <div class="review-card-item" data-stars="5">
+        <div class="review-card-header">
+          <div class="review-avatar" style="background:#3B7A57;">HK</div>
+          <div class="review-author-meta">
+            <span class="review-author-name">Harpreet Kaur</span>
+            <span class="review-date">7 months ago</span>
+          </div>
+        </div>
+        <div class="review-stars-row">
+          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+        </div>
+        <p class="review-text-content">
+          Office me ghanto screen ke aage baithne se neck aur shoulder stiff ho jaate the. Yeh mini gun desk drawer me rehti hai. 2 minute lagao aur stiff muscles relax ho jaati hain. Wireless hai toh rajai me baith ke bhi use kar sakte hain.
+        </p>
+      </div>
+
+      <!-- Column 4 Items -->
+      <!-- Photo Card 3 -->
+      <div class="review-card-item photo-card" data-stars="5">
+        <img class="review-photo-media" src="customer-review-photo-1.jpg" alt="Customer showing calf relief" loading="lazy">
+        <div class="review-photo-caption">
+          <div class="review-card-header">
+            <div class="review-avatar" style="background:#C86422; width:30px; height:30px; font-size:11px;">VR</div>
+            <div class="review-author-meta">
+              <span class="review-author-name" style="font-size:13px;">Vikram R. <span style="color:#2E7D32; font-size:11px;">✓ Verified</span></span>
+              <span class="review-date">7 months ago</span>
+            </div>
+          </div>
+          <div class="review-stars-row" style="font-size:12px;">
+            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+          </div>
+          <p class="review-text-content" style="font-size:12.5px;">
+            "Targeted spot relief. Fits in gym bag without taking any space."
+          </p>
+        </div>
+      </div>
+
+      <div class="review-card-item" data-stars="5">
+        <div class="review-card-header">
+          <div class="review-avatar" style="background:#C86422;">VR</div>
+          <div class="review-author-meta">
+            <span class="review-author-name">Vikram Reddy</span>
+            <span class="review-date">7 months ago</span>
+          </div>
+        </div>
+        <div class="review-stars-row">
+          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+        </div>
+        <p class="review-text-content">
+          What sold me was the portability and it genuinely delivers. Because it's 190 g and wireless, I've used it in situations a corded bulky massager would never allow — at my work desk, on the flight, and right after sports.
+        </p>
+      </div>
+
+      <!-- Photo Card 4 -->
+      <div class="review-card-item photo-card" data-stars="5">
+        <img class="review-photo-media" src="customer-review-photo-3.jpg" alt="Customer using massager on both legs" loading="lazy">
+        <div class="review-photo-caption">
+          <div class="review-card-header">
+            <div class="review-avatar" style="background:#245842; width:30px; height:30px; font-size:11px;">SK</div>
+            <div class="review-author-meta">
+              <span class="review-author-name" style="font-size:13px;">Shruti K. <span style="color:#2E7D32; font-size:11px;">✓ Verified</span></span>
+              <span class="review-date">7 months ago</span>
+            </div>
+          </div>
+          <div class="review-stars-row" style="font-size:12px;">
+            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+          </div>
+          <p class="review-text-content" style="font-size:12.5px;">
+            "Post half-marathon recovery. Calves feel super light afterwards."
+          </p>
+        </div>
+      </div>
+
+      <div class="review-card-item" data-stars="5">
+        <div class="review-card-header">
+          <div class="review-avatar" style="background:#245842;">SK</div>
+          <div class="review-author-meta">
+            <span class="review-author-name">Shruti K.</span>
+            <span class="review-date">7 months ago</span>
+          </div>
+        </div>
+        <div class="review-stars-row">
+          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+        </div>
+        <p class="review-text-content">
+          Pehle laga marketing line hogi but use karke laga such me pocket sized miracle hai. Squeeze aur release pattern aisa lagta hai koi hath se daba raha ho. Heat add ho jata hai upar se toh aur maza aata hai.
+        </p>
+      </div>
+
+      <div class="review-card-item" data-stars="5">
+        <div class="review-card-header">
+          <div class="review-avatar" style="background:#E05A47;">NP</div>
+          <div class="review-author-meta">
+            <span class="review-author-name">Nilesh Pawar</span>
+            <span class="review-date">7 months ago</span>
+          </div>
+        </div>
+        <div class="review-stars-row">
+          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+        </div>
+        <p class="review-text-content">
+          Meri maa ko ghutno aur pindliyon me dard rehta tha. Unke liye liya. Grip itni easy hai ki 65 saal ki age me bhi wo akele chalati hain. Chhoti gun hone se pakad me phisal nahi hoti. Battery bhi lambi chalti hai. Bahut khush hu yeh khareed kar!
+        </p>
+      </div>
+
+      <div class="review-card-item" data-stars="5">
+        <div class="review-card-header">
+          <div class="review-avatar" style="background:#142D1F;">AP</div>
+          <div class="review-author-meta">
+            <span class="review-author-name">Ananya Pillai</span>
+            <span class="review-date">8 months ago</span>
+          </div>
+        </div>
+        <div class="review-stars-row">
+          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+        </div>
+        <p class="review-text-content">
+          The best thing I can say about this is that it removed every excuse not to use it. No wires, no setup, no drill — you press the top button and you're getting heat and percussive relief within seconds.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ==================== SECTION 7: FAQ (PEOPLE ASKED. WE ANSWERED.) ==================== -->
+  <section class="section-faq-wrapper" id="faq-section">
+    
+    <!-- Step Badge & Header Group -->
+    <div class="faq-badge-header-group">
+      <div class="faq-step-badge">7</div>
+      <h2 class="faq-title">People asked. We answered.</h2>
+      <p class="faq-subtitle">FAQ — specs, warranty and returns live here too</p>
+    </div>
+
+    <!-- Accordion List -->
+    <div class="faq-list">
+
+      <!-- Question 1 -->
+      <div class="faq-item">
+        <button class="faq-question-btn" onclick="toggleFaq(this)" aria-expanded="false">
+          <span>How long per session?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer-panel">
+          <p>
+            Just <strong>1 to 2 minutes per muscle group</strong> is ideal for daily relief (neck, shoulders, calves, or back). For post-workout recovery or stubborn knots, a 3–5 minute session works wonders.
+          </p>
+          <p>
+            The Smart Gun is equipped with a built-in <strong>10-minute smart safety timer</strong> that automatically pauses to prevent muscle over-stimulation and protect battery health.
+          </p>
+        </div>
+      </div>
+
+      <!-- Question 2 -->
+      <div class="faq-item">
+        <button class="faq-question-btn" onclick="toggleFaq(this)" aria-expanded="false">
+          <span>Is it strong enough for deep knots?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer-panel">
+          <p>
+            <strong>Yes, absolutely.</strong> Don't let the 190 g pocket weight fool you — Smart Gun 2.0 is engineered with a high-torque brushless motor delivering up to <strong>3,200 RPM</strong> with <strong>adaptive pressure sensing</strong>.
+          </p>
+          <p>
+            When pressed lightly, it offers gentle soothing vibration. Press firmer into deep, tight knots and the smart sensor automatically increases percussion torque up to 12 kg stall force without stalling or slowing down.
+          </p>
+        </div>
+      </div>
+
+      <!-- Question 3 -->
+      <div class="faq-item">
+        <button class="faq-question-btn" onclick="toggleFaq(this)" aria-expanded="false">
+          <span>Is it safe during pregnancy / with injuries?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer-panel">
+          <p>
+            Smart Gun is designed for soft tissue and muscular recovery. During pregnancy, avoid percussion devices on the abdomen, lower back, or sensitive acupressure points; gentle use on calves or upper shoulders on Level 1 is generally fine, but we always advise checking with your obstetrician first.
+          </p>
+          <p>
+            For acute injuries (recent fractures, open wounds, severe swelling or deep vein thrombosis), rest first and avoid massaging directly over bones or inflamed joints.
+          </p>
+        </div>
+      </div>
+
+      <!-- Question 4 -->
+      <div class="faq-item">
+        <button class="faq-question-btn" onclick="toggleFaq(this)" aria-expanded="false">
+          <span>Can I carry it on a flight?</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer-panel">
+          <p>
+            <strong>Yes, 100%!</strong> Because it weighs just 190 g and uses a certified, TSA-compliant lithium-ion battery under 100 Wh, you can safely carry Smart Gun in your <strong>cabin baggage / carry-on</strong> on all domestic flights (IndiGo, Air India, Vistara) and international flights.
+          </p>
+          <p>
+            It is a favorite companion for long flights, road trips, and daily commutes to immediately ease travel stiffness.
+          </p>
+        </div>
+      </div>
+
+      <!-- Question 5 -->
+      <div class="faq-item">
+        <button class="faq-question-btn" onclick="toggleFaq(this)" aria-expanded="false">
+          <span>Battery, charging &amp; full specs</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer-panel">
+          <p>
+            Engineered with modern USB-C charging so you never need a separate bulky power brick:
+          </p>
+          <div class="faq-specs-grid">
+            <div class="faq-spec-item"><strong>Net Weight:</strong> 190 g (featherlight)</div>
+            <div class="faq-spec-item"><strong>Battery Life:</strong> Up to 4–5 hrs continuous use (~2 weeks on daily 10-min sessions)</div>
+            <div class="faq-spec-item"><strong>Charging Port:</strong> Universal USB Type-C fast charging (~90 mins full charge)</div>
+            <div class="faq-spec-item"><strong>Noise Level:</strong> Ultra-quiet ≤ 40 dB (library whisper)</div>
+            <div class="faq-spec-item"><strong>Speed Levels:</strong> 4 adaptive speed modes (1,800 to 3,200 RPM)</div>
+            <div class="faq-spec-item"><strong>In The Box:</strong> Smart Gun 2.0, silicone massage head, USB-C cable, travel pouch & manual</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Question 6 -->
+      <div class="faq-item">
+        <button class="faq-question-btn" onclick="toggleFaq(this)" aria-expanded="false">
+          <span>COD, 7-day replacement &amp; warranty</span>
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer-panel">
+          <p>
+            We stand behind every Smart Gun with complete purchase security:
+          </p>
+          <p>
+            • <strong>Cash on Delivery (COD):</strong> Available nationwide with zero advance payment.<br>
+            • <strong>Prepaid Savings:</strong> Instant 10% OFF (Pay ₹2,700 instead of ₹3,000) when paying via UPI or cards.<br>
+            • <strong>7-Day Doorstep Replacement:</strong> If there is any defect or damage upon arrival, we arrange a free doorstep pickup and quick replacement.<br>
+            • <strong>6-Month Warranty:</strong> Covers motor, battery, and internal component performance.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ==================== SECTION 8: FINAL CTA BANNER ==================== -->
+  <section class="section-final-cta-wrapper" id="final-cta">
+    <h2 class="final-cta-headline">
+      Give your muscles the relief they've been asking for.
+    </h2>
+
+    <div class="final-cta-price-row">
+      <span class="final-cta-current-price">₹3,000</span>
+      <span class="final-cta-mrp">₹3,999</span>
+    </div>
+
+    <button class="final-cta-btn" onclick="scrollToPurchase()" aria-label="Get your Smart Gun">
+      <span>GET MINE</span>
+      <span class="final-cta-arrow">›</span>
+    </button>
+
+    <div class="final-cta-trust-note">
+      <span>✓ Cash on Delivery Available</span>
+      <span>✓ Free Express Shipping</span>
+      <span>✓ 6-Month Warranty</span>
+    </div>
+  </section>
+
+  <div class="toast-msg" id="toast">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="20 6 9 17 4 12"/>
+    </svg>
+    <span id="toastText">Item added to cart!</span>
+  </div>
+
+  <!-- Interactive JavaScript Logic -->
+  <script>
+    // Slider state
+    let currentSlide = 0;
+    const totalSlides = 6;
+    const slides = document.querySelectorAll('.slide');
+    const thumbs = document.querySelectorAll('.thumb-item');
+    const slideCounter = document.getElementById('slideCounter');
+
+    function updateSlider() {
+      slides.forEach((s, idx) => {
+        s.classList.toggle('active', idx === currentSlide);
+      });
+      thumbs.forEach((t, idx) => {
+        t.classList.toggle('active', idx === currentSlide);
+      });
+      slideCounter.textContent = `${currentSlide + 1} / ${totalSlides}`;
+    }
+
+    function nextSlide() {
+      currentSlide = (currentSlide + 1) % totalSlides;
+      updateSlider();
+    }
+
+    function prevSlide() {
+      currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+      updateSlider();
+    }
+
+    function goToSlide(index) {
+      currentSlide = index;
+      updateSlider();
+    }
+
+    // Keyboard navigation for carousel
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') prevSlide();
+      if (e.key === 'ArrowRight') nextSlide();
+    });
+
+    // Bundle Selection State
+    let selectedBundleId = 1;
+    let quantity = 1;
+
+    const bundleConfigs = {
+      1: {
+        pricePerUnit: 3000,
+        mrpPerUnit: 3999,
+        discountText: '25% OFF',
+        savingsText: 'You save ₹999 on MRP',
+        upiDiscount: 300
+      },
+      2: {
+        pricePerUnit: 5100,
+        mrpPerUnit: 6000,
+        discountText: '30% OFF',
+        savingsText: 'You save ₹1,299 on MRP + Free Socks worth ₹399',
+        upiDiscount: 510
+      }
+    };
+
+    function selectBundle(bundleId) {
+      selectedBundleId = bundleId;
+      const b1 = document.getElementById('bundle1');
+      const b2 = document.getElementById('bundle2');
+
+      if (bundleId === 1) {
+        b1.className = 'bundle-card style-dark selected';
+        b2.className = 'bundle-card style-sage unselected';
+      } else {
+        b1.className = 'bundle-card style-dark unselected';
+        b2.className = 'bundle-card style-sage selected';
+      }
+
+      updatePricingDisplay();
+    }
+
+    function updateQty(delta) {
+      quantity = Math.max(1, Math.min(10, quantity + delta));
+      document.getElementById('qtyCount').textContent = quantity;
+      updatePricingDisplay();
+    }
+
+    function updatePricingDisplay() {
+      const cfg = bundleConfigs[selectedBundleId];
+      const totalPrice = cfg.pricePerUnit * quantity;
+      const totalMrp = cfg.mrpPerUnit * quantity;
+      const totalUpiSave = cfg.upiDiscount * quantity;
+      const upiPayable = totalPrice - totalUpiSave;
+
+      document.getElementById('displayPrice').textContent = `₹${totalPrice.toLocaleString('en-IN')}`;
+      document.getElementById('displayMrp').textContent = `MRP ₹${totalMrp.toLocaleString('en-IN')}`;
+      document.getElementById('displayDiscount').textContent = cfg.discountText;
+      document.getElementById('displaySavings').textContent = cfg.savingsText;
+
+      document.getElementById('upiAmount').textContent = `₹${upiPayable.toLocaleString('en-IN')}`;
+      document.getElementById('upiSave').textContent = `₹${totalUpiSave.toLocaleString('en-IN')}`;
+
+      document.getElementById('addToCartText').textContent = `Add to Cart · ₹${totalPrice.toLocaleString('en-IN')}`;
+      document.getElementById('buyNowText').textContent = `Buy Now at ₹${upiPayable.toLocaleString('en-IN')}`;
+    }
+
+    // Accordions
+    function toggleAccordion(id) {
+      const el = document.getElementById(id);
+      const isOpen = el.classList.contains('open');
+      
+      // Close other accordions for neatness
+      document.querySelectorAll('.accordion-item').forEach(item => {
+        item.classList.remove('open');
+      });
+
+      if (!isOpen) {
+        el.classList.add('open');
+      }
+    }
+
+    // Toast notification
+    let toastTimeout;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastText = document.getElementById('toastText');
+      toastText.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2800);
+    }
+
+    function addToCart() {
+      const bundleName = selectedBundleId === 1 ? '1x Smart Massage Gun' : '2x Smart Massage Guns + Socks';
+      showToast(`Added (${quantity}) ${bundleName} to cart!`);
+    }
+
+    function buyNow() {
+      const cfg = bundleConfigs[selectedBundleId];
+      const upiPayable = (cfg.pricePerUnit - cfg.upiDiscount) * quantity;
+      showToast(`Proceeding to checkout with ₹${upiPayable.toLocaleString('en-IN')} (Prepaid UPI Discount applied)`);
+    }
+
+    // Video Controls Logic
+    function toggleVideoSound() {
+      const vid = document.getElementById('problemVideo');
+      const soundIcon = document.getElementById('soundIcon');
+      if (!vid) return;
+
+      if (vid.muted) {
+        vid.muted = false;
+        soundIcon.innerHTML = `
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+        `;
+        showToast('Video audio unmuted');
+      } else {
+        vid.muted = true;
+        soundIcon.innerHTML = `
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+          <line x1="23" y1="9" x2="17" y2="15"/>
+          <line x1="17" y1="9" x2="23" y2="15"/>
+        `;
+        showToast('Video audio muted');
+      }
+    }
+
+    function toggleVideoPlay() {
+      const vid = document.getElementById('problemVideo');
+      const playIcon = document.getElementById('playIcon');
+      if (!vid) return;
+
+      if (vid.paused) {
+        vid.play();
+        playIcon.innerHTML = `
+          <rect x="6" y="4" width="4" height="16"/>
+          <rect x="14" y="4" width="4" height="16"/>
+        `;
+        showToast('Video playing');
+      } else {
+        vid.pause();
+        playIcon.innerHTML = `
+          <polygon points="5 3 19 12 5 21 5 3"/>
+        `;
+        showToast('Video paused');
+      }
+    }
+
+    // Auto-attempt playback on load
+    window.addEventListener('DOMContentLoaded', () => {
+      const vid = document.getElementById('problemVideo');
+      if (vid) {
+        vid.play().catch(() => {
+          console.log('Problem video autoplay waiting for user interaction');
+        });
+      }
+
+      // Also ensure all body part & step videos autoplay
+      document.querySelectorAll('.card-video, .step-video').forEach(v => {
+        v.play().catch(() => {
+          console.log('Video autoplay deferred');
+        });
+      });
+    });
+
+    // Solution Carousel Navigation Logic
+    const solutionTrack = document.getElementById('solutionTrack');
+    const prevCardBtn = document.getElementById('prevCardBtn');
+    const nextCardBtn = document.getElementById('nextCardBtn');
+    const solutionDots = document.querySelectorAll('#solutionDots .carousel-dot');
+
+    function scrollSolutionTrack(direction) {
+      if (!solutionTrack) return;
+      const card = solutionTrack.querySelector('.body-part-card');
+      const cardWidth = card ? card.offsetWidth + 20 : 300;
+      solutionTrack.scrollBy({ left: direction * cardWidth, behavior: 'smooth' });
+    }
+
+    function scrollCardToIndex(index) {
+      if (!solutionTrack) return;
+      const cards = solutionTrack.querySelectorAll('.body-part-card');
+      if (cards[index]) {
+        cards[index].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
+      }
+    }
+
+    function updateCarouselStatus() {
+      if (!solutionTrack) return;
+      const scrollLeft = solutionTrack.scrollLeft;
+      const maxScroll = solutionTrack.scrollWidth - solutionTrack.clientWidth;
+      
+      if (prevCardBtn) prevCardBtn.disabled = scrollLeft <= 8;
+      if (nextCardBtn) nextCardBtn.disabled = scrollLeft >= maxScroll - 8;
+
+      // Update active dot based on scroll position
+      const cards = solutionTrack.querySelectorAll('.body-part-card');
+      let activeIndex = 0;
+      cards.forEach((card, idx) => {
+        const rect = card.getBoundingClientRect();
+        const trackRect = solutionTrack.getBoundingClientRect();
+        if (rect.left - trackRect.left < trackRect.width / 2) {
+          activeIndex = idx;
+        }
+      });
+
+      solutionDots.forEach((dot, idx) => {
+        dot.classList.toggle('active', idx === activeIndex);
+      });
+    }
+
+    if (solutionTrack) {
+      solutionTrack.addEventListener('scroll', updateCarouselStatus, { passive: true });
+      window.addEventListener('resize', updateCarouselStatus);
+      setTimeout(updateCarouselStatus, 300);
+    }
+
+    function toggleCardPlayback(card) {
+      const vid = card.querySelector('video');
+      const name = card.querySelector('.card-body-name')?.textContent || 'Body part';
+      if (!vid) return;
+
+      if (vid.paused) {
+        vid.play();
+        showToast(`${name}: video playing`);
+      } else {
+        vid.pause();
+        showToast(`${name}: video paused`);
+      }
+    }
+
+    function scrollToPurchase() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast('Select your Smart Gun bundle!');
+    }
+
+    // Customer Reviews Filter Function
+    function filterReviews(filterType, btn) {
+      document.querySelectorAll('.review-filter-pill').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+
+      const cards = document.querySelectorAll('.review-card-item');
+      let visibleCount = 0;
+      cards.forEach(card => {
+        const isPhoto = card.classList.contains('photo-card');
+        const stars = card.getAttribute('data-stars');
+
+        let shouldShow = false;
+        if (filterType === 'all') {
+          shouldShow = true;
+        } else if (filterType === 'photo') {
+          shouldShow = isPhoto;
+        } else if (filterType === '5') {
+          shouldShow = (stars === '5');
+        } else if (filterType === '4') {
+          shouldShow = (stars === '4');
+        }
+
+        if (shouldShow) {
+          card.style.display = 'flex';
+          visibleCount++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // FAQ Accordion Toggle Function
+    function toggleFaq(btn) {
+      const item = btn.closest('.faq-item');
+      if (!item) return;
+      const isOpen = item.classList.contains('open');
+
+      // Close all other items for a clean accordion flow
+      document.querySelectorAll('.faq-item').forEach(el => {
+        el.classList.remove('open');
+        const qBtn = el.querySelector('.faq-question-btn');
+        if (qBtn) qBtn.setAttribute('aria-expanded', 'false');
+      });
+
+      // If it wasn't open, open it now
+      if (!isOpen) {
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    }
+
+    // Initialize pricing
+    updatePricingDisplay();
+  </script>
+</body>
+</html>
+
