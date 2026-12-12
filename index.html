@@ -186,7 +186,7 @@
     /* Thumbnails */
     .thumbnails-track {
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 12px;
       margin-top: 16px;
     }
@@ -218,6 +218,21 @@
     .thumb-item svg {
       width: 100%;
       height: 100%;
+    }
+
+    .thumb-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 9px;
+      display: block;
+    }
+
+    .slide-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     /* RIGHT COLUMN: Product Details */
@@ -1165,6 +1180,32 @@
       align-items: flex-start;
       gap: 14px;
       transition: all 0.22s ease;
+    }
+
+    button.pain-card {
+      width: 100%;
+      text-align: left;
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    .pain-card:focus-visible {
+      outline: 2px solid var(--primary-deep);
+      outline-offset: 2px;
+    }
+
+    .pain-fix-link {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary-deep);
+      margin-top: 2px;
+      opacity: 0.75;
+      transition: opacity 0.2s ease;
+    }
+
+    .pain-card:hover .pain-fix-link {
+      opacity: 1;
     }
 
     .pain-card:hover {
@@ -2235,32 +2276,56 @@
       box-shadow: 0 3px 10px rgba(255, 90, 54, 0.25);
     }
 
-    /* Masonry Columns */
+    /* Review wall: 4 columns on desktop, interleaved single list on mobile */
     .reviews-masonry-grid {
-      columns: 4 260px;
-      column-gap: 16px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      align-items: start;
       margin-top: 28px;
+    }
+
+    .review-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
     }
 
     @media (max-width: 1024px) {
       .reviews-masonry-grid {
-        columns: 3 240px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
     @media (max-width: 768px) {
-      .reviews-masonry-grid {
-        columns: 2 200px;
-      }
       .reviews-headline {
         font-size: 32px;
       }
     }
 
-    @media (max-width: 520px) {
+    @media (max-width: 640px) {
       .reviews-masonry-grid {
-        columns: 1;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin-top: 20px;
       }
+      .review-col { gap: 10px; }
+      .review-card-item {
+        padding: 12px;
+        gap: 7px;
+        border-radius: 14px;
+        border-width: 1px;
+      }
+      .review-card-item.photo-card { padding: 0; }
+      .review-photo-caption { padding: 10px 12px 12px; gap: 6px; }
+      .review-card-header { gap: 8px; align-items: flex-start; }
+      .review-avatar { width: 30px; height: 30px; font-size: 11px; }
+      .review-author-meta { min-width: 0; }
+      .review-author-name { font-size: 12.5px; line-height: 1.25; overflow-wrap: anywhere; }
+      .review-date { font-size: 10.5px; }
+      .review-stars-row { font-size: 12px; }
+      .review-text-content { font-size: 12.5px; line-height: 1.5; }
+      .review-card-item:hover { transform: none; }
     }
 
     .review-card-item {
@@ -2269,7 +2334,7 @@
       border: 1.5px solid var(--border-card);
       border-radius: 18px;
       padding: 18px 20px;
-      margin-bottom: 16px;
+      margin-bottom: 0;
       box-shadow: 0 2px 10px rgba(20, 45, 31, 0.03);
       transition: all 0.2s ease;
       display: flex;
@@ -2322,6 +2387,10 @@
       font-weight: 500;
     }
 
+    .review-stars-row .star-off {
+      color: #D9D4CA;
+    }
+
     .review-stars-row {
       display: flex;
       gap: 2px;
@@ -2345,7 +2414,7 @@
 
     .review-photo-media {
       width: 100%;
-      aspect-ratio: 4 / 5;
+      aspect-ratio: 3 / 4;
       object-fit: cover;
       display: block;
       background: #F3EFE8;
@@ -2651,6 +2720,140 @@
         padding: 15px 28px;
       }
     }
+
+    /* ===== Refinements: title, features, badges, pain cards (mobile-first) ===== */
+    .title-row { flex-wrap: nowrap; }
+    .product-title { white-space: nowrap; font-size: clamp(27px, 8.2vw, 40px); }
+
+    .features-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      background: #FFFFFF;
+      border: 1px solid var(--border-card);
+      border-radius: 18px;
+      padding: 16px 4px;
+      box-shadow: 0 4px 16px rgba(30, 58, 43, 0.04);
+    }
+    .feature-card {
+      background: transparent;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+      padding: 2px 6px;
+      gap: 4px;
+      position: relative;
+      justify-content: flex-start;
+    }
+    .feature-card + .feature-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 12%;
+      bottom: 12%;
+      width: 1px;
+      background: var(--border-card);
+    }
+    .feature-card:hover { transform: none; }
+    .feature-icon-wrap {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #EAF4EE, #D7EADF);
+      margin-bottom: 4px;
+    }
+    .feature-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      line-height: 1.2;
+    }
+    .feature-sub {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      line-height: 1.25;
+    }
+
+    .trust-badges-row { flex-wrap: nowrap; }
+    .mini-badge { white-space: nowrap; }
+
+    /* Pain cards: compact row with a clear "See fix" action */
+    .pain-card { align-items: center; padding: 14px 14px 14px 16px; }
+    .pain-body { flex: 1; min-width: 0; }
+    .pain-fix-link {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 0;
+      padding: 7px 11px;
+      border-radius: 999px;
+      background: var(--primary-dark);
+      color: #FFFFFF;
+      font-size: 11.5px;
+      font-weight: 700;
+      opacity: 1;
+      white-space: nowrap;
+    }
+    .pain-card:hover .pain-fix-link { background: #2D5A42; }
+
+    .body-part-card.is-target {
+      border-color: #F6BA33;
+      box-shadow: 0 0 0 3px rgba(246, 186, 51, 0.55), 0 12px 28px -6px rgba(35, 59, 49, 0.18);
+    }
+
+    @media (max-width: 580px) {
+      .features-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        padding: 14px 2px;
+        border-radius: 16px;
+      }
+      .feature-card { padding: 2px 3px; }
+      .feature-icon-wrap { width: 36px; height: 36px; }
+      .feature-icon-wrap svg { width: 18px; height: 18px; }
+      .feature-label { font-size: 11.5px; }
+      .feature-sub { font-size: 10px; }
+
+      /* Shipping / warranty / prepaid: one row of three equal tiles */
+      .trust-badges-row {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+      }
+      .mini-badge {
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        gap: 5px;
+        padding: 9px 2px;
+        border-radius: 12px;
+        font-size: 10.5px;
+        font-weight: 600;
+        line-height: 1.2;
+        white-space: nowrap;
+        letter-spacing: -0.1px;
+      }
+      .mini-badge svg { width: 16px; height: 16px; flex-shrink: 0; }
+      .price-card { padding: 18px 16px; }
+
+      /* Pain cards: tag + one-line quote, subtext hidden for a tighter list */
+      .pain-points-list { gap: 10px; }
+      .pain-card { gap: 12px; padding: 12px 12px 12px 12px; border-radius: 16px; }
+      .pain-emoji-wrap { width: 38px; height: 38px; font-size: 20px; margin-top: 0; }
+      .pain-target-tag { font-size: 10.5px; }
+      .pain-quote { font-size: 14px; line-height: 1.3; }
+      .pain-subtext { display: none; }
+      .pain-fix-link { padding: 7px 10px; font-size: 11px; }
+    }
+
+    @media (max-width: 380px) {
+      .trust-badges-row { gap: 4px; }
+      .mini-badge { font-size: 9.5px; padding: 8px 1px; }
+      .pain-fix-link { padding: 9px; }
+      .pain-fix-link .fix-text { display: none; }
+      .pain-quote { font-size: 13.5px; }
+    }
   </style>
 </head>
 <body>
@@ -2679,221 +2882,39 @@
 
         <!-- Carousel Slides -->
         <div class="slider-container" id="sliderContainer">
-          
-          <!-- Slide 1: Main Product Hero View -->
+
           <div class="slide active">
-            <svg class="slide-svg" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <linearGradient id="bodyGrad" x1="120" y1="120" x2="280" y2="280" gradientUnits="userSpaceOnUse">
-                  <stop stop-color="#2D5A42"/>
-                  <stop offset="0.45" stop-color="#1B3829"/>
-                  <stop offset="1" stop-color="#0F241A"/>
-                </linearGradient>
-                <linearGradient id="metallicHead" x1="280" y1="130" x2="350" y2="130" gradientUnits="userSpaceOnUse">
-                  <stop stop-color="#E2E8E4"/>
-                  <stop offset="0.5" stop-color="#A5B8AC"/>
-                  <stop offset="1" stop-color="#6F8576"/>
-                </linearGradient>
-                <linearGradient id="accentRing" x1="250" y1="100" x2="265" y2="170" gradientUnits="userSpaceOnUse">
-                  <stop stop-color="#FCD34D"/>
-                  <stop offset="0.7" stop-color="#F59E0B"/>
-                  <stop offset="1" stop-color="#B45309"/>
-                </linearGradient>
-                <filter id="shadow1" x="80" y="70" width="270" height="260" filterUnits="userSpaceOnUse">
-                  <feDropShadow dx="6" dy="16" stdDeviation="14" flood-color="#0F241A" flood-opacity="0.22"/>
-                </filter>
-              </defs>
-
-              <!-- Subtle Background radial glow -->
-              <circle cx="200" cy="200" r="160" fill="#F4F8F5"/>
-              <circle cx="200" cy="200" r="120" fill="#EAF3EE"/>
-
-              <g filter="url(#shadow1)">
-                <!-- Handle (Vertical Grip) -->
-                <rect x="135" y="145" width="54" height="150" rx="27" fill="url(#bodyGrad)"/>
-                
-                <!-- Anti-slip grip texture lines -->
-                <path d="M 144 195 Q 162 198 180 195" stroke="#3D6E53" stroke-width="2.5" stroke-linecap="round"/>
-                <path d="M 144 215 Q 162 218 180 215" stroke="#3D6E53" stroke-width="2.5" stroke-linecap="round"/>
-                <path d="M 144 235 Q 162 238 180 235" stroke="#3D6E53" stroke-width="2.5" stroke-linecap="round"/>
-                
-                <!-- USB-C Port at bottom -->
-                <rect x="151" y="284" width="22" height="6" rx="3" fill="#12251B"/>
-
-                <!-- Motor Housing (Horizontal Barrel) -->
-                <rect x="110" y="100" width="155" height="64" rx="32" fill="url(#bodyGrad)"/>
-                
-                <!-- Back LED Power Ring & Indicator -->
-                <circle cx="126" cy="132" r="14" fill="#142B20"/>
-                <circle cx="126" cy="132" r="7" fill="#4ADE80" opacity="0.9"/>
-                
-                <!-- Luxury Gold Accent Collar -->
-                <rect x="250" y="107" width="10" height="50" rx="4" fill="url(#accentRing)"/>
-                
-                <!-- Head Stem -->
-                <rect x="260" y="117" width="28" height="30" rx="6" fill="#475569"/>
-
-                <!-- Spherical Massage Head -->
-                <circle cx="304" cy="132" r="28" fill="url(#metallicHead)"/>
-                <circle cx="296" cy="122" r="10" fill="#FFFFFF" opacity="0.35"/>
-              </g>
-
-              <!-- Pocket scale indicator -->
-              <rect x="90" y="325" width="220" height="32" rx="16" fill="#FFFFFF" stroke="#E2DCD2"/>
-              <text x="200" y="346" text-anchor="middle" fill="#1E3A2B" font-family="'Plus Jakarta Sans', sans-serif" font-size="12" font-weight="700">Ultra-Compact · 14.5 cm · 190 g</text>
-            </svg>
+            <img class="slide-img" src="VideosForWebPage/g1-box-900.webp" alt="Smart Massage Gun with retail box" fetchpriority="high" decoding="async">
           </div>
-
-          <!-- Slide 2: In-Pocket Scale & Portability -->
           <div class="slide">
-            <svg class="slide-svg" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="200" cy="200" r="160" fill="#F4F8F5"/>
-              <!-- Denim / Trouser Pocket Silhouette -->
-              <path d="M80 80 H320 V260 C320 320 280 350 200 350 C120 350 80 320 80 260 Z" fill="#E6EEF8" stroke="#CBD5E1" stroke-width="2"/>
-              <path d="M110 130 Q200 150 290 130" stroke="#94A3B8" stroke-width="3" stroke-dasharray="6 6"/>
-              
-              <!-- Massage gun peeking out of pocket -->
-              <rect x="160" y="80" width="80" height="150" rx="28" fill="#1E3A2B"/>
-              <circle cx="200" cy="70" r="28" fill="#A5B8AC"/>
-              <rect x="188" y="170" width="24" height="6" rx="3" fill="#F59E0B"/>
-
-              <rect x="100" y="270" width="200" height="42" rx="21" fill="#FFFFFF" stroke="#CBD5E1"/>
-              <text x="200" y="296" text-anchor="middle" fill="#1E3A2B" font-family="'Plus Jakarta Sans', sans-serif" font-size="13" font-weight="800">Fits in Jean Pockets & Bags</text>
-            </svg>
+            <img class="slide-img" src="VideosForWebPage/MiniMassageGun2B_23585c4d-4e63-4b52-8aca-19965d08f9e5.jpg" alt="Smart Massage Gun next to a water bottle and earbuds" loading="lazy" decoding="async">
           </div>
-
-          <!-- Slide 3: 2 Interchangeable Massage Heads -->
           <div class="slide">
-            <svg class="slide-svg" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="200" cy="200" r="160" fill="#F5F2EB"/>
-              
-              <!-- Head 1: High-Density Ball Head -->
-              <g transform="translate(100, 110)">
-                <circle cx="45" cy="45" r="42" fill="#2E4F3E"/>
-                <circle cx="34" cy="32" r="14" fill="#FFFFFF" opacity="0.3"/>
-                <rect x="33" y="87" width="24" height="30" rx="4" fill="#64748B"/>
-                <text x="45" y="145" text-anchor="middle" fill="#1E3A2B" font-family="'Plus Jakarta Sans', sans-serif" font-size="13" font-weight="700">Round Ball Head</text>
-                <text x="45" y="165" text-anchor="middle" fill="#647369" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="600">Neck, Back & Large Muscles</text>
-              </g>
-
-              <!-- Head 2: Deep Tissue Bullet Head -->
-              <g transform="translate(230, 110)">
-                <path d="M 45 10 C 26 10 20 50 20 75 H 70 C 70 50 64 10 45 10 Z" fill="#F59E0B"/>
-                <rect x="33" y="75" width="24" height="42" rx="4" fill="#64748B"/>
-                <text x="45" y="145" text-anchor="middle" fill="#1E3A2B" font-family="'Plus Jakarta Sans', sans-serif" font-size="13" font-weight="700">Bullet Precision Head</text>
-                <text x="45" y="165" text-anchor="middle" fill="#647369" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="600">Deep Knots, Palms & Soles</text>
-              </g>
-
-              <rect x="80" y="325" width="240" height="34" rx="17" fill="#FFFFFF" stroke="#E2DCD2"/>
-              <text x="200" y="347" text-anchor="middle" fill="#1E3A2B" font-family="'Plus Jakarta Sans', sans-serif" font-size="12" font-weight="800">2 Medical-Grade Silicone Heads Included</text>
-            </svg>
+            <img class="slide-img" src="VideosForWebPage/Mini_Massage_Pocket.jpg" alt="Smart Massage Gun fitting in a trouser pocket" loading="lazy" decoding="async">
           </div>
-
-          <!-- Slide 4: Real-time Pressure Sensor Tech -->
           <div class="slide">
-            <svg class="slide-svg" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="200" cy="200" r="160" fill="#EAF4EE"/>
-              
-              <!-- Smart Pressure Wave Graphic -->
-              <circle cx="200" cy="180" r="85" stroke="#1E3A2B" stroke-width="4" stroke-dasharray="6 6"/>
-              <circle cx="200" cy="180" r="60" stroke="#F5BA33" stroke-width="4"/>
-              <circle cx="200" cy="180" r="35" fill="#1E3A2B"/>
-              <text x="200" y="186" text-anchor="middle" fill="#FFFFFF" font-family="'Plus Jakarta Sans', sans-serif" font-size="14" font-weight="800">SMART SENSOR</text>
-
-              <!-- Speed feedback meters -->
-              <path d="M 120 280 C 160 250 240 250 280 280" stroke="#1E3A2B" stroke-width="8" stroke-linecap="round"/>
-              <path d="M 120 280 C 150 258 200 254 220 258" stroke="#4ADE80" stroke-width="8" stroke-linecap="round"/>
-
-              <rect x="85" y="325" width="230" height="34" rx="17" fill="#FFFFFF" stroke="#E2DCD2"/>
-              <text x="200" y="347" text-anchor="middle" fill="#1E3A2B" font-family="'Plus Jakarta Sans', sans-serif" font-size="12" font-weight="700">Auto-Adapting 1,800 – 3,200 RPM</text>
-            </svg>
-          </div>
-
-          <!-- Slide 5: Whisper Quiet Motor (<38dB) -->
-          <div class="slide">
-            <svg class="slide-svg" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="200" cy="200" r="160" fill="#F8F6F0"/>
-              
-              <!-- Decibel Soundmeter Graphic -->
-              <circle cx="200" cy="170" r="75" fill="#FFFFFF" stroke="#1E3A2B" stroke-width="4"/>
-              <text x="200" y="165" text-anchor="middle" fill="#1E3A2B" font-family="'Plus Jakarta Sans', sans-serif" font-size="34" font-weight="800">&lt;38 dB</text>
-              <text x="200" y="195" text-anchor="middle" fill="#647369" font-family="'Plus Jakarta Sans', sans-serif" font-size="13" font-weight="600">Quieter than a whisper</text>
-
-              <!-- Sound waves -->
-              <path d="M90 170 Q105 140 120 170 T150 170" stroke="#1E3A2B" stroke-width="3" fill="none" stroke-linecap="round"/>
-              <path d="M250 170 Q265 140 280 170 T310 170" stroke="#1E3A2B" stroke-width="3" fill="none" stroke-linecap="round"/>
-
-              <rect x="80" y="325" width="240" height="34" rx="17" fill="#FFFFFF" stroke="#E2DCD2"/>
-              <text x="200" y="347" text-anchor="middle" fill="#1E3A2B" font-family="'Plus Jakarta Sans', sans-serif" font-size="12" font-weight="700">Brushless High-Torque Quiet Motor</text>
-            </svg>
-          </div>
-
-          <!-- Slide 6: What's In the Box (Full Retail Unboxing) -->
-          <div class="slide">
-            <svg class="slide-svg" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="200" cy="200" r="160" fill="#F4F8F5"/>
-              
-              <!-- Premium Packaging Box -->
-              <rect x="80" y="90" width="240" height="190" rx="18" fill="#FFFFFF" stroke="#1E3A2B" stroke-width="3"/>
-              <rect x="95" y="105" width="210" height="160" rx="10" fill="#1E3A2B"/>
-              
-              <!-- Box branding -->
-              <text x="200" y="165" text-anchor="middle" fill="#F6BA33" font-family="'Plus Jakarta Sans', sans-serif" font-size="16" font-weight="800">SMART MASSAGE GUN</text>
-              <text x="200" y="190" text-anchor="middle" fill="#B5CBC0" font-family="'Plus Jakarta Sans', sans-serif" font-size="12" font-weight="600">Retail Box · Gun · 2 Heads · Cable</text>
-
-              <rect x="70" y="325" width="260" height="34" rx="17" fill="#FFFFFF" stroke="#E2DCD2"/>
-              <text x="200" y="347" text-anchor="middle" fill="#1E3A2B" font-family="'Plus Jakarta Sans', sans-serif" font-size="12" font-weight="800">Premium Matte Gift Box Packaging</text>
-            </svg>
+            <img class="slide-img" src="VideosForWebPage/MiniMassageGun5b_1.jpg" alt="Choose the right head for every area" loading="lazy" decoding="async">
           </div>
 
         </div>
 
         <!-- Slide counter badge -->
-        <span class="badge-counter" id="slideCounter">1 / 6</span>
+        <span class="badge-counter" id="slideCounter">1 / 4</span>
       </div>
 
       <!-- Thumbnail Strip -->
       <div class="thumbnails-track">
         <div class="thumb-item active" onclick="goToSlide(0)">
-          <svg viewBox="0 0 100 100" fill="none">
-            <rect x="25" y="40" width="18" height="42" rx="9" fill="#1E3A2B"/>
-            <rect x="20" y="28" width="46" height="20" rx="10" fill="#1E3A2B"/>
-            <circle cx="72" cy="38" r="9" fill="#A5B8AC"/>
-          </svg>
+          <img src="VideosForWebPage/g1-box-900.webp" alt="" loading="lazy" decoding="async">
         </div>
         <div class="thumb-item" onclick="goToSlide(1)">
-          <svg viewBox="0 0 100 100" fill="none">
-            <path d="M25 25 H75 V70 C75 85 65 90 50 90 C35 90 25 85 25 70 Z" fill="#E6EEF8"/>
-            <rect x="42" y="30" width="20" height="38" rx="8" fill="#1E3A2B"/>
-            <circle cx="52" cy="24" r="8" fill="#A5B8AC"/>
-          </svg>
+          <img src="VideosForWebPage/MiniMassageGun2B_23585c4d-4e63-4b52-8aca-19965d08f9e5.jpg" alt="" loading="lazy" decoding="async">
         </div>
         <div class="thumb-item" onclick="goToSlide(2)">
-          <svg viewBox="0 0 100 100" fill="none">
-            <circle cx="36" cy="46" r="16" fill="#1E3A2B"/>
-            <path d="M68 28 C60 28 58 46 58 60 H78 C78 46 76 28 68 28 Z" fill="#F59E0B"/>
-            <rect x="30" y="62" width="12" height="14" rx="2" fill="#64748B"/>
-            <rect x="62" y="60" width="12" height="16" rx="2" fill="#64748B"/>
-          </svg>
+          <img src="VideosForWebPage/Mini_Massage_Pocket.jpg" alt="" loading="lazy" decoding="async">
         </div>
         <div class="thumb-item" onclick="goToSlide(3)">
-          <svg viewBox="0 0 100 100" fill="none">
-            <circle cx="50" cy="50" r="30" stroke="#1E3A2B" stroke-width="3" stroke-dasharray="3 3"/>
-            <circle cx="50" cy="50" r="14" fill="#F5BA33"/>
-          </svg>
-        </div>
-        <div class="thumb-item" onclick="goToSlide(4)">
-          <svg viewBox="0 0 100 100" fill="none">
-            <circle cx="50" cy="50" r="30" fill="#F8F6F0" stroke="#1E3A2B" stroke-width="2.5"/>
-            <text x="50" y="55" text-anchor="middle" fill="#1E3A2B" font-family="'Plus Jakarta Sans'" font-size="12" font-weight="800">38dB</text>
-          </svg>
-        </div>
-        <div class="thumb-item" onclick="goToSlide(5)">
-          <svg viewBox="0 0 100 100" fill="none">
-            <rect x="20" y="24" width="60" height="52" rx="6" fill="#1E3A2B"/>
-            <rect x="28" y="32" width="44" height="36" rx="3" fill="#FFFFFF"/>
-            <rect x="36" y="44" width="28" height="12" rx="2" fill="#F5BA33"/>
-          </svg>
+          <img src="VideosForWebPage/MiniMassageGun5b_1.jpg" alt="" loading="lazy" decoding="async">
         </div>
       </div>
 
@@ -2906,7 +2927,6 @@
       <div>
         <div class="title-row">
           <h1 class="product-title">Smart Massage Gun</h1>
-          <span class="version-tag">2.0</span>
         </div>
         <p class="tagline">It's so small that it will fit in your pocket 😜</p>
       </div>
@@ -2921,12 +2941,12 @@
           <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
           <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
         </div>
-        <span>4.4/5 · <span class="reviews-count" onclick="showToast('Customer reviews loading...')">39 reviews</span></span>
+        <span>4.4/5 · <span class="reviews-count" onclick="document.getElementById('customer-reviews').scrollIntoView({behavior:'smooth'})">39 reviews</span></span>
       </div>
 
       <!-- Description Paragraph -->
       <p class="description-text">
-        India's most compact power-packed massage gun. A pressure sensor reads how hard you're pushing and adjusts the intensity in real time, with a brushless motor, 2 heads and a body that weighs just 190 g.
+        India's most compact massage gun. A pressure sensor reads how hard you press and adjusts the intensity on its own. Brushless motor, 2 heads, 190 g.
       </p>
 
       <!-- 4 Key Feature Cards -->
@@ -2941,7 +2961,8 @@
               <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
             </svg>
           </div>
-          <span class="feature-label">Whisper quiet</span>
+          <span class="feature-label">Quiet</span>
+          <span class="feature-sub">Up to 40 dB</span>
         </div>
 
         <!-- Feature 2: Auto adjusting speed -->
@@ -2952,7 +2973,8 @@
               <polyline points="12 6 12 12 16 14"/>
             </svg>
           </div>
-          <span class="feature-label">Auto adjusting speed</span>
+          <span class="feature-label">Auto speed</span>
+          <span class="feature-sub">Pressure sensor</span>
         </div>
 
         <!-- Feature 3: Pocket sized -->
@@ -2963,7 +2985,8 @@
               <line x1="12" y1="18" x2="12.01" y2="18" stroke-width="3"/>
             </svg>
           </div>
-          <span class="feature-label">Pocket sized</span>
+          <span class="feature-label">Pocket size</span>
+          <span class="feature-sub">Just 190 g</span>
         </div>
 
         <!-- Feature 4: 2 Massage heads -->
@@ -2975,7 +2998,8 @@
               <path d="M8 12v4a2 2 0 0 0 2 2h4"/>
             </svg>
           </div>
-          <span class="feature-label">2 Massage heads</span>
+          <span class="feature-label">2 heads</span>
+          <span class="feature-sub">Flat + tapered</span>
         </div>
 
       </div>
@@ -3031,7 +3055,7 @@
               <circle cx="6.5" cy="6.5" r="2.5"/>
               <circle cx="17.5" cy="17.5" r="2.5"/>
             </svg>
-            <span>Extra 10% off prepaid</span>
+            <span>10% off prepaid</span>
           </div>
         </div>
 
@@ -3250,12 +3274,12 @@
           </button>
           <div class="accordion-content">
             <ul class="accordion-list">
-              <li><span class="bullet-check">✓</span> 1x Smart Massage Gun 2.0 (190 g ultra-light body)</li>
-              <li><span class="bullet-check">✓</span> 1x Medical-Grade Round Ball Massage Head</li>
-              <li><span class="bullet-check">✓</span> 1x Precision Bullet Deep-Tissue Head</li>
-              <li><span class="bullet-check">✓</span> 1x USB-C Fast Charging Cable</li>
-              <li><span class="bullet-check">✓</span> 1x Protective Travel Pouch</li>
-              <li><span class="bullet-check">✓</span> 1x User Manual & Warranty Registration Card</li>
+              <li><span class="bullet-check">✓</span> 1x Smart Massage Gun 2.0</li>
+              <li><span class="bullet-check">✓</span> 1x Soft flat head</li>
+              <li><span class="bullet-check">✓</span> 1x Tapered head</li>
+              <li><span class="bullet-check">✓</span> 1x USB-C charging cable</li>
+              <li><span class="bullet-check">✓</span> 1x Travel pouch</li>
+              <li><span class="bullet-check">✓</span> 1x User manual &amp; warranty card</li>
             </ul>
           </div>
         </div>
@@ -3272,10 +3296,10 @@
             </div>
           </button>
           <div class="accordion-content">
-            <p style="margin-bottom: 8px;"><strong>1. Attach the Head:</strong> Push your desired massage head firmly into the front slot until secure.</p>
-            <p style="margin-bottom: 8px;"><strong>2. Power On:</strong> Press and hold the power button for 2 seconds. The LED ring will glow green.</p>
-            <p style="margin-bottom: 8px;"><strong>3. Smart Pressure Mode:</strong> Gently press onto sore muscles. The built-in pressure sensor will automatically scale RPM from gentle relief to intense deep tissue.</p>
-            <p><strong>4. Power Off:</strong> Press and hold the button for 2 seconds when finished. Wipe clean with a soft dry cloth.</p>
+            <p style="margin-bottom: 8px;"><strong>1. Attach a head:</strong> Push it firmly into the front slot until it sits tight.</p>
+            <p style="margin-bottom: 8px;"><strong>2. Switch on:</strong> Press and hold the top button for 2 seconds.</p>
+            <p style="margin-bottom: 8px;"><strong>3. Press on the muscle:</strong> Press lightly for a gentle massage, firmer for a deeper one. The pressure sensor adjusts the speed for you.</p>
+            <p><strong>4. Switch off:</strong> Press and hold the button for 2 seconds. Wipe it with a soft dry cloth.</p>
           </div>
         </div>
 
@@ -3291,9 +3315,9 @@
             </div>
           </button>
           <div class="accordion-content">
-            <p style="margin-bottom: 8px;"><strong>6 Months Replacement Warranty:</strong> Every Smart Massage Gun is covered against all manufacturing and motor defects for a full 6 months from the delivery date.</p>
-            <p style="margin-bottom: 8px;"><strong>Cleaning:</strong> Use a slightly damp microfiber towel to wipe the exterior. Never submerge the device in water or apply abrasive chemicals.</p>
-            <p><strong>Battery Health:</strong> Charge every 3 months when stored for long periods to preserve maximum lithium-ion lifespan.</p>
+            <p style="margin-bottom: 8px;"><strong>6-month warranty:</strong> Covers manufacturing and motor defects for 6 months from delivery.</p>
+            <p style="margin-bottom: 8px;"><strong>Cleaning:</strong> Wipe the outside with a slightly damp cloth. Don't put it in water or use harsh cleaners.</p>
+            <p><strong>Battery:</strong> If you store it for a long time, charge it once every 3 months.</p>
           </div>
         </div>
 
@@ -3310,13 +3334,13 @@
     <div class="section-problem-header">
       <div class="problem-step-badge">1</div>
       <span class="problem-category">THE PROBLEM</span>
-      <h2 class="problem-headline">Big massage guns can't reach where it hurts.</h2>
+      <h2 class="problem-headline">From your neck to your feet, it all aches.</h2>
       <p class="problem-subheadline">
-        Heavy, bulky 1.2 kg guns sound powerful on paper — until your arms tire out in 30 seconds, your upper back stays completely unreachable, and the deep ache stays exactly where it was.
+        Hours at the desk, on your phone and on your feet leave your neck stiff, your back tight and your calves and feet sore. Most massage guns weigh over 1 kg, so you can't reach these spots yourself and the ache stays where it is.
       </p>
     </div>
 
-    <!-- Content Grid (Video on Left, 4 Pain Points on Right) -->
+    <!-- Content Grid (Video on Left, Pain Points by Body Part on Right) -->
     <div class="problem-content-grid">
       
       <!-- Video Container -->
@@ -3324,11 +3348,11 @@
         <!-- Floating Status Badge -->
         <div class="video-overlay-badge">
           <span class="live-dot"></span>
-          <span>The Heavy Gun Struggle</span>
+          <span>Sound familiar?</span>
         </div>
 
         <video id="problemVideo" autoplay muted loop playsinline preload="auto">
-          <source src="download.mp4" type="video/mp4">
+          <source src="VideosForWebPage/Big%20massage%20guns%20can%27t%20reach%20where%20it%20hurts..mp4" type="video/mp4">
           Your browser does not support the video tag.
         </video>
 
@@ -3353,70 +3377,67 @@
         </div>
       </div>
 
-      <!-- 4 Pain Points List -->
+      <!-- Pain Points by Body Part (each links to its solution tile below) -->
       <div class="pain-points-list">
-        
-        <!-- Card 1 -->
-        <div class="pain-card">
-          <div class="pain-emoji-wrap">😣</div>
-          <div class="pain-body">
-            <span class="pain-target-tag">Upper Back & Traps</span>
-            <p class="pain-quote">"Shoulder dukh raha hai — par wahan tak haath hi nahi pahunchta"</p>
-            <span class="pain-subtext">Heavy angle aur 1.2 kg weight backward reach karte hi neck aur trap muscles pe उल्टा strain badha deta hai.</span>
-          </div>
-        </div>
 
-        <!-- Card 2 -->
-        <div class="pain-card">
-          <div class="pain-emoji-wrap">😫</div>
-          <div class="pain-body">
-            <span class="pain-target-tag">Tired Legs & Calves</span>
-            <p class="pain-quote">"Pair aur calves mein din bhar ka dard"</p>
-            <span class="pain-subtext">Aggressive, heavy motors bina pressure-sensing ke bone pe violent hit karti hain instead of gentle lactic acid release.</span>
-          </div>
-        </div>
+        <button type="button" class="pain-card" onclick="goToSolution(0)">
+          <span class="pain-emoji-wrap">😣</span>
+          <span class="pain-body">
+            <span class="pain-target-tag">Neck</span>
+            <span class="pain-quote">&ldquo;My neck is stiff all day.&rdquo;</span>
+            <span class="pain-subtext">Desk posture and phone scrolling lock up the neck, and it often turns into a tension headache.</span>
+          </span>
+          <span class="pain-fix-link" aria-hidden="true"><span class="fix-text">See fix</span> <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></span>
+        </button>
 
-        <!-- Card 3 -->
-        <div class="pain-card">
-          <div class="pain-emoji-wrap">🥱</div>
-          <div class="pain-body">
-            <span class="pain-target-tag">Lower Back Spasm</span>
-            <p class="pain-quote">"Lower back — heavy gun pakad ke 30 sec mein haath thak jaata hai"</p>
-            <span class="pain-subtext">Lower back press karte-karte wrist aur biceps exhaust ho jaate hain. Massage lena khud ek thaka dene wala workout ban jaata hai.</span>
-          </div>
-        </div>
+        <button type="button" class="pain-card" onclick="goToSolution(2)">
+          <span class="pain-emoji-wrap">😖</span>
+          <span class="pain-body">
+            <span class="pain-target-tag">Shoulders &amp; Upper Back</span>
+            <span class="pain-quote">&ldquo;I can't reach the knot.&rdquo;</span>
+            <span class="pain-subtext">The spot between your shoulder blades is the hardest to reach on your own, and a heavy gun makes it impossible.</span>
+          </span>
+          <span class="pain-fix-link" aria-hidden="true"><span class="fix-text">See fix</span> <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></span>
+        </button>
 
-        <!-- Card 4 -->
-        <div class="pain-card">
-          <div class="pain-emoji-wrap">🎒</div>
-          <div class="pain-body">
-            <span class="pain-target-tag">Zero Portability</span>
-            <p class="pain-quote">"Itna bada hai ki bag mein le ja hi nahi sakte"</p>
-            <span class="pain-subtext">Briefcase-size packaging na gym bag mein aati hai na office drawer mein. End mein cupboard mein dhool khati rehti hai.</span>
-          </div>
-        </div>
+        <button type="button" class="pain-card" onclick="goToSolution(3)">
+          <span class="pain-emoji-wrap">😩</span>
+          <span class="pain-body">
+            <span class="pain-target-tag">Lower Back</span>
+            <span class="pain-quote">&ldquo;My lower back aches.&rdquo;</span>
+            <span class="pain-subtext">Long hours in a chair or a commute build stiffness, and your arm tires before a big gun can ease it.</span>
+          </span>
+          <span class="pain-fix-link" aria-hidden="true"><span class="fix-text">See fix</span> <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></span>
+        </button>
+
+        <button type="button" class="pain-card" onclick="goToSolution(4)">
+          <span class="pain-emoji-wrap">🦵</span>
+          <span class="pain-body">
+            <span class="pain-target-tag">Legs &amp; Calves</span>
+            <span class="pain-quote">&ldquo;My calves feel heavy.&rdquo;</span>
+            <span class="pain-subtext">Standing, walking and workouts leave your legs tight and sore by the end of the day.</span>
+          </span>
+          <span class="pain-fix-link" aria-hidden="true"><span class="fix-text">See fix</span> <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></span>
+        </button>
+
+        <button type="button" class="pain-card" onclick="goToSolution(5)">
+          <span class="pain-emoji-wrap">🦶</span>
+          <span class="pain-body">
+            <span class="pain-target-tag">Feet</span>
+            <span class="pain-quote">&ldquo;My feet always hurt.&rdquo;</span>
+            <span class="pain-subtext">Your soles and arches carry you all day and rarely get any care.</span>
+          </span>
+          <span class="pain-fix-link" aria-hidden="true"><span class="fix-text">See fix</span> <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></span>
+        </button>
 
       </div>
 
     </div>
 
-    <!-- Bottom Bridge / Insight Callout -->
-    <div class="problem-footer-note">
-      <div class="footer-note-icon">💡</div>
-      <div class="footer-note-text">
-        <strong>The Real Problem:</strong> A massage gun is totally useless if you can't reach the knot or hold it comfortably. That's why <strong>Smart Massage Gun 2.0</strong> delivers 3,200 RPM deep-tissue percussive therapy in a pocket-sized <strong>190 g body</strong> you can reach anywhere with one hand.
-      </div>
-    </div>
-
+    
   </section>
 
-  <!-- ==================== TRANSITION BANNER ==================== -->
-  <div class="smartgun-transition-banner">
-    <span class="arrow-icon">↓</span>
-    <span>Smart Gun: pocket-size, 190 g — reaches every spot with one hand</span>
-    <span class="arrow-icon">↓</span>
-  </div>
-
+  
   <!-- ==================== SECTION 2: THE SOLUTION (VIDEO CAROUSEL) ==================== -->
   <section class="section-solution-wrapper" id="the-solution">
     
@@ -3424,10 +3445,10 @@
     <div class="solution-header-row">
       <div class="solution-header-left">
         <div class="problem-step-badge">2</div>
-        <span class="solution-category">THE SOLUTION — RIGHT BELOW THE PROBLEM</span>
-        <h2 class="solution-headline">Where does it hurt? Use it anywhere.</h2>
+        <span class="solution-category">THE SOLUTION</span>
+        <h2 class="solution-headline">Wherever it hurts, Smart Gun reaches it.</h2>
         <p class="solution-subheadline">
-          Light enough to reach every spot yourself — each tile is a looping clip of real relief on that body part.
+          At 190 g it is light enough to reach every spot yourself with one hand. Each clip shows real relief on that body part.
         </p>
       </div>
 
@@ -3453,10 +3474,10 @@
         <!-- Tile 1: Neck -->
         <div class="body-part-card" onclick="toggleCardPlayback(this)">
           <video class="card-video" autoplay muted loop playsinline preload="metadata">
-            <source src="ig.mp4" type="video/mp4">
+            <source src="VideosForWebPage/neck.mp4" type="video/mp4">
           </video>
           <div class="card-gradient-top"></div>
-          <span class="card-top-tag">Cervical Relief</span>
+          <span class="card-top-tag">Desk neck</span>
           <div class="card-sound-indicator">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
@@ -3468,14 +3489,14 @@
               <span class="play-arrow-icon">▶</span>
               <h3 class="card-body-name">Neck</h3>
             </div>
-            <p class="card-benefit-text">Releases stiff desk neck & tension headaches in 60s.</p>
+            <p class="card-benefit-text">Eases a stiff neck after long hours at the screen.</p>
           </div>
         </div>
 
         <!-- Tile 2: Shoulders -->
         <div class="body-part-card" onclick="toggleCardPlayback(this)">
           <video class="card-video" autoplay muted loop playsinline preload="metadata">
-            <source src="ig.mp4" type="video/mp4">
+            <source src="VideosForWebPage/upperback.mp4" type="video/mp4">
           </video>
           <div class="card-gradient-top"></div>
           <span class="card-top-tag">Traps & Knots</span>
@@ -3490,14 +3511,14 @@
               <span class="play-arrow-icon">▶</span>
               <h3 class="card-body-name">Shoulders</h3>
             </div>
-            <p class="card-benefit-text">Melts stubborn upper knots without awkward arm twisting.</p>
+            <p class="card-benefit-text">Reaches knots on top of the shoulder without twisting your arm.</p>
           </div>
         </div>
 
         <!-- Tile 3: Upper back -->
         <div class="body-part-card" onclick="toggleCardPlayback(this)">
           <video class="card-video" autoplay muted loop playsinline preload="metadata">
-            <source src="ig.mp4" type="video/mp4">
+            <source src="VideosForWebPage/upperback.mp4" type="video/mp4">
           </video>
           <div class="card-gradient-top"></div>
           <span class="card-top-tag">Between Blades</span>
@@ -3512,17 +3533,17 @@
               <span class="play-arrow-icon">▶</span>
               <h3 class="card-body-name">Upper back</h3>
             </div>
-            <p class="card-benefit-text">Effortlessly reaches tight spots between shoulder blades.</p>
+            <p class="card-benefit-text">Small enough to reach between your shoulder blades.</p>
           </div>
         </div>
 
         <!-- Tile 4: Lower back -->
         <div class="body-part-card" onclick="toggleCardPlayback(this)">
           <video class="card-video" autoplay muted loop playsinline preload="metadata">
-            <source src="ig.mp4" type="video/mp4">
+            <source src="VideosForWebPage/lowerback.mp4" type="video/mp4">
           </video>
           <div class="card-gradient-top"></div>
-          <span class="card-top-tag">Lumbar Release</span>
+          <span class="card-top-tag">Sitting stiffness</span>
           <div class="card-sound-indicator">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
@@ -3534,17 +3555,17 @@
               <span class="play-arrow-icon">▶</span>
               <h3 class="card-body-name">Lower back</h3>
             </div>
-            <p class="card-benefit-text">One-handed reach eases sitting stiffness & spine pressure.</p>
+            <p class="card-benefit-text">Hold it in one hand and work on the stiffness from sitting all day.</p>
           </div>
         </div>
 
         <!-- Tile 5: Calves -->
         <div class="body-part-card" onclick="toggleCardPlayback(this)">
           <video class="card-video" autoplay muted loop playsinline preload="metadata">
-            <source src="ig.mp4" type="video/mp4">
+            <source src="VideosForWebPage/legs%26calves.mp4" type="video/mp4">
           </video>
           <div class="card-gradient-top"></div>
-          <span class="card-top-tag">Lactic Flush</span>
+          <span class="card-top-tag">Heavy legs</span>
           <div class="card-sound-indicator">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
@@ -3556,17 +3577,17 @@
               <span class="play-arrow-icon">▶</span>
               <h3 class="card-body-name">Calves</h3>
             </div>
-            <p class="card-benefit-text">Smart sensor cushions against bone while flushing muscle fatigue.</p>
+            <p class="card-benefit-text">Loosens tight calves after standing, walking or a workout.</p>
           </div>
         </div>
 
         <!-- Tile 6: Feet -->
         <div class="body-part-card" onclick="toggleCardPlayback(this)">
           <video class="card-video" autoplay muted loop playsinline preload="metadata">
-            <source src="ig.mp4" type="video/mp4">
+            <source src="VideosForWebPage/feet.mp4" type="video/mp4">
           </video>
           <div class="card-gradient-top"></div>
-          <span class="card-top-tag">Plantar Care</span>
+          <span class="card-top-tag">Tired soles</span>
           <div class="card-sound-indicator">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
@@ -3578,7 +3599,7 @@
               <span class="play-arrow-icon">▶</span>
               <h3 class="card-body-name">Feet</h3>
             </div>
-            <p class="card-benefit-text">High-precision percussion soothes tired soles & arches.</p>
+            <p class="card-benefit-text">Soothes sore soles and arches at the end of the day.</p>
           </div>
         </div>
 
@@ -3617,14 +3638,14 @@
         <div class="step-media-container">
           <span class="step-number-badge">01</span>
           <video class="step-video" autoplay muted loop playsinline preload="metadata">
-            <source src="download.mp4" type="video/mp4">
+            <source src="VideosForWebPage/smallenough.mp4" type="video/mp4">
             Your browser does not support the video tag.
           </video>
         </div>
         <div class="step-content-body">
           <h3 class="step-card-title">Small enough to take along</h3>
           <p class="step-card-desc">
-            At just 190 g, Smart Gun is designed to fit into the rhythm of your day.
+            At 190 g it goes in your bag, your desk drawer or your pocket.
           </p>
         </div>
       </div>
@@ -3634,7 +3655,7 @@
         <div class="step-media-container">
           <span class="step-number-badge">02</span>
           <video class="step-video" autoplay muted loop playsinline preload="metadata">
-            <source src="download.mp4" type="video/mp4">
+            <source src="VideosForWebPage/switchon.mp4" type="video/mp4">
             Your browser does not support the video tag.
           </video>
         </div>
@@ -3651,14 +3672,14 @@
         <div class="step-media-container">
           <span class="step-number-badge">03</span>
           <video class="step-video" autoplay muted loop playsinline preload="metadata">
-            <source src="download.mp4" type="video/mp4">
+            <source src="VideosForWebPage/movemuscle.mp4" type="video/mp4">
             Your browser does not support the video tag.
           </video>
         </div>
         <div class="step-content-body">
           <h3 class="step-card-title">Move over the muscle</h3>
           <p class="step-card-desc">
-            Choose the suitable head and move slowly over the muscle area. Keep away from the spine and bony areas.
+            Pick a head and move it slowly over the muscle. Keep it away from the spine and bony areas.
           </p>
         </div>
       </div>
@@ -3673,17 +3694,17 @@
       
       <!-- Left Content -->
       <div class="pocket-text-side">
-        <div class="pocket-step-badge">4</div>
+        <div class="pocket-step-badge">3</div>
         <h2 class="pocket-headline">Fits in your pocket. Seriously.</h2>
         <p class="pocket-desc-line">
-          190 g — lighter than an iPhone 17 Pro (206 g). Carry it to office, gym, flights.
+          190 g, lighter than an iPhone 17 Pro (206 g). Take it to the office, the gym or on a flight.
         </p>
       </div>
 
       <!-- Right Video -->
       <div class="pocket-video-side">
         <video class="pocket-video step-video" autoplay muted loop playsinline preload="metadata">
-          <source src="download.mp4" type="video/mp4">
+          <source src="VideosForWebPage/Pocket.mp4" type="video/mp4">
           Your browser does not support the video tag.
         </video>
         <div class="pocket-video-badge">
@@ -3691,7 +3712,7 @@
             <rect x="5" y="2" width="14" height="20" rx="3"/>
             <line x1="12" y1="18" x2="12.01" y2="18"/>
           </svg>
-          <span>Ultra-Portable · 190 g</span>
+          <span>Pocket-size · 190 g</span>
         </div>
       </div>
 
@@ -3705,10 +3726,10 @@
     <span class="comp-top-badge">us vs. them</span>
     
     <!-- Editorial Headline -->
-    <h2 class="comp-main-heading">Massage upgrade like no other</h2>
+    <h2 class="comp-main-heading">Smart Gun vs. a regular massage gun</h2>
     
     <!-- Subtitle -->
-    <p class="comp-sub-heading">Smart Gun - regular massage gun</p>
+    <p class="comp-sub-heading">A regular massage gun weighs around 1 kg. Here is what changes at 190 g.</p>
 
     <!-- Visuals Comparison Row with VS. Circle & Podium -->
     <div class="comp-images-row">
@@ -3839,11 +3860,7 @@
 
     </div>
 
-    <!-- Bottom Takeaway Line -->
-    <p class="comp-bottom-text">
-      Smart Gun goes where your day goes: at your desk, after a walk or while travelling...
-    </p>
-
+    
     <!-- Black CTA Button -->
     <button class="comp-cta-button" onclick="scrollToPurchase()">
       TRY SMART GUN RISK-FREE
@@ -3859,14 +3876,6 @@
       <span class="reviews-eyebrow">REAL CUSTOMERS · REAL RESULTS</span>
       <h2 class="reviews-headline">Loved by people who move</h2>
       
-      <!-- Rating Summary -->
-      <div class="reviews-rating-summary">
-        <div class="reviews-stars">
-          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
-        </div>
-        <span><strong>4.8</strong> &nbsp;·&nbsp; based on <strong>20+</strong> verified reviews</span>
-      </div>
-
       <!-- Filter Pills -->
       <div class="reviews-filter-pills">
         <button class="review-filter-pill active" onclick="filterReviews('all', this)">All</button>
@@ -3878,411 +3887,205 @@
 
     <!-- Masonry Grid -->
     <div class="reviews-masonry-grid" id="reviewsMasonry">
-
-      <!-- Column 1 Items -->
-      <div class="review-card-item" data-stars="4">
-        <div class="review-card-header">
-          <div class="review-avatar" style="background:#C27838;">PS</div>
-          <div class="review-author-meta">
-            <span class="review-author-name">Pooja Somani</span>
-            <span class="review-date">5 weeks ago</span>
-          </div>
-        </div>
-        <div class="review-stars-row">
-          <span>★</span><span>★</span><span>★</span><span>★</span><span style="color:#D1D5DB;">★</span>
-        </div>
-        <p class="review-text-content">
-          Brought it for my desk fatigue and calves. It's surprisingly solid for such a small gun. Grip is comfortable and noise level is low enough to use while on a zoom call.
-        </p>
-      </div>
-
-      <div class="review-card-item" data-stars="5">
-        <div class="review-card-header">
-          <div class="review-avatar" style="background:#E05A47;">AB</div>
-          <div class="review-author-meta">
-            <span class="review-author-name">Avit Bhai</span>
-            <span class="review-date">3 months ago</span>
-          </div>
-        </div>
-        <div class="review-stars-row">
-          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
-        </div>
-        <p class="review-text-content">
-          I ordered this Smart Gun all the way from Srinagar, Kashmir, and I'm extremely happy with my purchase. I often had pain and tiredness in my legs, and having this pocket gun on hand relieved it immediately. Zero hand strain!
-        </p>
-      </div>
-
-      <div class="review-card-item" data-stars="5">
-        <div class="review-card-header">
-          <div class="review-avatar" style="background:#A8483B;">VH</div>
-          <div class="review-author-meta">
-            <span class="review-author-name">Vivek Humnabadkar</span>
-            <span class="review-date">3 months ago</span>
-          </div>
-        </div>
-        <div class="review-stars-row">
-          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
-        </div>
-        <p class="review-text-content">
-          Very nice product! Compact size makes it so easy to carry to the gym and work. Motor has serious punch despite the small form factor.
-        </p>
-      </div>
-
-      <div class="review-card-item" data-stars="5">
-        <div class="review-card-header">
-          <div class="review-avatar" style="background:#4E8765;">C</div>
-          <div class="review-author-meta">
-            <span class="review-author-name">Customer</span>
-            <span class="review-date">3 months ago</span>
-          </div>
-        </div>
-        <div class="review-stars-row">
-          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
-        </div>
-        <p class="review-text-content">
-          I have bought it for my parents. And they are very happy using this product. The 190 g weight means they can use it without their arms getting tired.
-        </p>
-      </div>
-
-      <div class="review-card-item" data-stars="5">
-        <div class="review-card-header">
-          <div class="review-avatar" style="background:#BD6A3E;">MS</div>
-          <div class="review-author-meta">
-            <span class="review-author-name">Manjit Singh</span>
-            <span class="review-date">3 months ago</span>
-          </div>
-        </div>
-        <div class="review-stars-row">
-          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
-        </div>
-        <p class="review-text-content">
-          Ekdum mast. Back ke un reachable spots pe bina kisi ki help ke aasaani se use ho jaata hai. Very high quality finish.
-        </p>
-      </div>
-
-      <div class="review-card-item" data-stars="5">
-        <div class="review-card-header">
-          <div class="review-avatar" style="background:#E65100;">TT</div>
-          <div class="review-author-meta">
-            <span class="review-author-name">Tushar Telang</span>
-            <span class="review-date">4 months ago</span>
-          </div>
-        </div>
-        <div class="review-stars-row">
-          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
-        </div>
-        <p class="review-text-content">
-          Very useful and satisfied. Fits easily in pocket and does what big heavy massage guns do without any fuss.
-        </p>
-      </div>
-
-      <div class="review-card-item" data-stars="5">
-        <div class="review-card-header">
-          <div class="review-avatar" style="background:#142D1F;">AM</div>
-          <div class="review-author-meta">
-            <span class="review-author-name">Anjali Mishra</span>
-            <span class="review-date">4 months ago</span>
-          </div>
-        </div>
-        <div class="review-stars-row">
-          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
-        </div>
-        <p class="review-text-content">
-          Sabse achhi baat iss gun ki portability hai. Wireless hai toh kahin bhi le jao. Heat aur deep muscle relief dono milta hai, daily use kar rahi hu pairs ke liye. Thoda aur battery backup hota toh 6 star deta high mode pe.
-        </p>
-      </div>
-
-      <div class="review-card-item" data-stars="4">
-        <div class="review-card-header">
-          <div class="review-avatar" style="background:#5C6B73;">MV</div>
-          <div class="review-author-meta">
-            <span class="review-author-name">Manish Verma</span>
-            <span class="review-date">4 months ago</span>
-          </div>
-        </div>
-        <div class="review-stars-row">
-          <span>★</span><span>★</span><span>★</span><span>★</span><span style="color:#D1D5DB;">★</span>
-        </div>
-        <p class="review-text-content">
-          Product compact aur portable hai isme koi doubt nahi. Heat aur pressure sensor kaam kar raha hai pairon ke liye. Calves made muscular hain toh 3rd speed setting pe mast feel hota hai.
-        </p>
-      </div>
-
-      <!-- Column 2 Items -->
-      <div class="review-card-item" data-stars="5">
-        <div class="review-card-header">
-          <div class="review-avatar" style="background:#1B4332;">SR</div>
-          <div class="review-author-meta">
-            <span class="review-author-name">Shamik Ramnani</span>
-            <span class="review-date">4 months ago</span>
-          </div>
-        </div>
-        <div class="review-stars-row">
-          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
-        </div>
-        <p class="review-text-content">
-          Maa ke liye liya tha, unhe bohot pasand aaya. Compact aur light dono milta hai. Bada gun unse pakda nahi jaata tha, yeh ek haath se hi aaram se use kar leti hain. Paisa vasool!
-        </p>
-      </div>
-
-      <!-- Photo Card 1 -->
-      <div class="review-card-item photo-card" data-stars="5">
-        <img class="review-photo-media" src="customer-review-photo-2.jpg" alt="Customer using Smart Gun" loading="lazy">
-        <div class="review-photo-caption">
+      <div class="review-col">
+        <div class="review-card-item" data-stars="5" style="--m:2;">
           <div class="review-card-header">
-            <div class="review-avatar" style="background:#1B4332; width:30px; height:30px; font-size:11px;">SR</div>
+            <div class="review-avatar" style="background:#6B7F6A;">MH</div>
             <div class="review-author-meta">
-              <span class="review-author-name" style="font-size:13px;">Shamik R. <span style="color:#2E7D32; font-size:11px;">✓ Verified</span></span>
+              <span class="review-author-name">Marc Hong Staudt</span>
+              <span class="review-date">2 weeks ago</span>
+            </div>
+          </div>
+          <div class="review-stars-row" aria-label="5 out of 5 stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <p class="review-text-content">I love this product!! was looking for a smaller one I could travel with easily and this one is not only perfect for travel, but works exactly as advertised!!</p>
+        </div>
+        <div class="review-card-item" data-stars="5" style="--m:11;">
+          <div class="review-card-header">
+            <div class="review-avatar" style="background:#6B7F6A;">GW</div>
+            <div class="review-author-meta">
+              <span class="review-author-name">Gauri Wagenaar</span>
+              <span class="review-date">3 weeks ago</span>
+            </div>
+          </div>
+          <div class="review-stars-row" aria-label="5 out of 5 stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <p class="review-text-content">Handy, lightweight and convenient to carry</p>
+        </div>
+        <div class="review-card-item" data-stars="4" style="--m:12;">
+          <div class="review-card-header">
+            <div class="review-avatar" style="background:#2F6B4F;">AF</div>
+            <div class="review-author-meta">
+              <span class="review-author-name">ABRAR FAROOQ KHATIK</span>
+              <span class="review-date">3 months ago</span>
+            </div>
+          </div>
+          <div class="review-stars-row" aria-label="4 out of 5 stars"><span>★</span><span>★</span><span>★</span><span>★</span><span class="star-off">★</span></div>
+          <p class="review-text-content">Great, very handy.</p>
+        </div>
+        <div class="review-card-item" data-stars="5" style="--m:13;">
+          <div class="review-card-header">
+            <div class="review-avatar" style="background:#C2691E;">PK</div>
+            <div class="review-author-meta">
+              <span class="review-author-name">Preeti Kundalia</span>
               <span class="review-date">4 months ago</span>
             </div>
           </div>
-          <div class="review-stars-row" style="font-size:12px;">
-            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
-          </div>
-          <p class="review-text-content" style="font-size:12.5px;">
-            "Fits comfortably around calves and legs. Instant soreness relief after long work hours."
-          </p>
+          <div class="review-stars-row" aria-label="5 out of 5 stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <p class="review-text-content">Exceptional product</p>
         </div>
-      </div>
-
-      <div class="review-card-item" data-stars="5">
-        <div class="review-card-header">
-          <div class="review-avatar" style="background:#2D547B;">DJ</div>
-          <div class="review-author-meta">
-            <span class="review-author-name">Deepak Joshi</span>
-            <span class="review-date">5 months ago</span>
-          </div>
-        </div>
-        <div class="review-stars-row">
-          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
-        </div>
-        <p class="review-text-content">
-          Pehle ek puraana massager tha jo bistar ke bagal pada rehta tha kyuki bhaari tha. Yeh itna halka hai ki office bag me rehta hai aur desk pe baith kar hi use kar lete hain. Battery backup ek baar charge par kai din chalti hai.
-        </p>
-      </div>
-
-      <!-- Photo Card 2 -->
-      <div class="review-card-item photo-card" data-stars="5">
-        <img class="review-photo-media" src="customer-review-photo-4.jpg" alt="Customer relaxing with massager" loading="lazy">
-        <div class="review-photo-caption">
+        <div class="review-card-item" data-stars="5" style="--m:16;">
           <div class="review-card-header">
-            <div class="review-avatar" style="background:#2D547B; width:30px; height:30px; font-size:11px;">DJ</div>
+            <div class="review-avatar" style="background:#6B7F6A;">C</div>
             <div class="review-author-meta">
-              <span class="review-author-name" style="font-size:13px;">Deepak J. <span style="color:#2E7D32; font-size:11px;">✓ Verified</span></span>
-              <span class="review-date">5 months ago</span>
+              <span class="review-author-name">Customer</span>
+              <span class="review-date">4 months ago</span>
             </div>
           </div>
-          <div class="review-stars-row" style="font-size:12px;">
-            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
-          </div>
-          <p class="review-text-content" style="font-size:12.5px;">
-            "Evening sofa routine. 10 minutes session and leg heaviness is gone."
-          </p>
+          <div class="review-stars-row" aria-label="5 out of 5 stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <p class="review-text-content">It&#x27;s nice</p>
         </div>
-      </div>
-
-      <div class="review-card-item" data-stars="5">
-        <div class="review-card-header">
-          <div class="review-avatar" style="background:#D85A32;">KB</div>
-          <div class="review-author-meta">
-            <span class="review-author-name">Karan Bhatia</span>
-            <span class="review-date">5 months ago</span>
-          </div>
-        </div>
-        <div class="review-stars-row">
-          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
-        </div>
-        <p class="review-text-content">
-          Mast cheez hai, din bhar khade rehne ke baad pairon me jaan aa jaati hai isse. Heat aur percussive pulse ka combo badhiya hai. Wireless hone se kahin bhi le jao, shop pe bhi rakhta hu kabhi kabhi.
-        </p>
-      </div>
-
-      <!-- Column 3 Items -->
-      <div class="review-card-item" data-stars="5">
-        <div class="review-card-header">
-          <div class="review-avatar" style="background:#4B7F52;">PA</div>
-          <div class="review-author-meta">
-            <span class="review-author-name">Pooja Agarwal</span>
-            <span class="review-date">6 months ago</span>
-          </div>
-        </div>
-        <div class="review-stars-row">
-          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
-        </div>
-        <p class="review-text-content">
-          Saas sasur ke liye liya tha. Unke dono pairon me jalan aur bhaaripan rehta tha. Ab TV dekhte hue khud aasaani se use kar lete hain. Silent motor hai toh koi shor bhi nahi. Poora parivaar khush hai!
-        </p>
-      </div>
-
-      <div class="review-card-item" data-stars="5">
-        <div class="review-card-header">
-          <div class="review-avatar" style="background:#A06733;">MA</div>
-          <div class="review-author-meta">
-            <span class="review-author-name">Mohit Agarwal</span>
-            <span class="review-date">6 months ago</span>
-          </div>
-        </div>
-        <div class="review-stars-row">
-          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
-        </div>
-        <p class="review-text-content">
-          Mai factory me supervisor hu, 10-12 ghanta khada rehna padta hai. Pairon ka dard normal ho gaya tha life ka hissa. Yeh massager mil gaya toh ab shaam ko aake 5 min chala leta hu, instant thakan door ho jaati hai.
-        </p>
-      </div>
-
-      <div class="review-card-item" data-stars="5">
-        <div class="review-card-header">
-          <div class="review-avatar" style="background:#6B4C7D;">SN</div>
-          <div class="review-author-meta">
-            <span class="review-author-name">Shruti Nair</span>
-            <span class="review-date">6 months ago</span>
-          </div>
-        </div>
-        <div class="review-stars-row">
-          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
-        </div>
-        <p class="review-text-content">
-          My parents had one of those bulky guns that needed two hands, a separate case, and too much effort, so it lived in a cupboard. This is the opposite — pick up with one hand and press a button. I bought two!
-        </p>
-      </div>
-
-      <div class="review-card-item" data-stars="4">
-        <div class="review-card-header">
-          <div class="review-avatar" style="background:#554971;">SG</div>
-          <div class="review-author-meta">
-            <span class="review-author-name">Surinder G</span>
-            <span class="review-date">6 months ago</span>
-          </div>
-        </div>
-        <div class="review-stars-row">
-          <span>★</span><span>★</span><span>★</span><span>★</span><span style="color:#D1D5DB;">★</span>
-        </div>
-        <p class="review-text-content">
-          Theek thaak product nahi, best product hai. Heat aur massage dono kaam karte hain, daily gym ke baad calf pe use karta hu. Build quality achhi hai, paisa vasool!
-        </p>
-      </div>
-
-      <div class="review-card-item" data-stars="5">
-        <div class="review-card-header">
-          <div class="review-avatar" style="background:#3B7A57;">HK</div>
-          <div class="review-author-meta">
-            <span class="review-author-name">Harpreet Kaur</span>
-            <span class="review-date">7 months ago</span>
-          </div>
-        </div>
-        <div class="review-stars-row">
-          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
-        </div>
-        <p class="review-text-content">
-          Office me ghanto screen ke aage baithne se neck aur shoulder stiff ho jaate the. Yeh mini gun desk drawer me rehti hai. 2 minute lagao aur stiff muscles relax ho jaati hain. Wireless hai toh rajai me baith ke bhi use kar sakte hain.
-        </p>
-      </div>
-
-      <!-- Column 4 Items -->
-      <!-- Photo Card 3 -->
-      <div class="review-card-item photo-card" data-stars="5">
-        <img class="review-photo-media" src="customer-review-photo-1.jpg" alt="Customer showing calf relief" loading="lazy">
-        <div class="review-photo-caption">
+        <div class="review-card-item" data-stars="5" style="--m:14;">
           <div class="review-card-header">
-            <div class="review-avatar" style="background:#C86422; width:30px; height:30px; font-size:11px;">VR</div>
+            <div class="review-avatar" style="background:#1B3A2B;">HR</div>
             <div class="review-author-meta">
-              <span class="review-author-name" style="font-size:13px;">Vikram R. <span style="color:#2E7D32; font-size:11px;">✓ Verified</span></span>
+              <span class="review-author-name">Hemant Rajpal</span>
+              <span class="review-date">4 months ago</span>
+            </div>
+          </div>
+          <div class="review-stars-row" aria-label="5 out of 5 stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <p class="review-text-content">Very good massager</p>
+        </div>
+        <div class="review-card-item" data-stars="5" style="--m:15;">
+          <div class="review-card-header">
+            <div class="review-avatar" style="background:#C8443A;">SM</div>
+            <div class="review-author-meta">
+              <span class="review-author-name">Shobha Malhotra</span>
+              <span class="review-date">6 months ago</span>
+            </div>
+          </div>
+          <div class="review-stars-row" aria-label="5 out of 5 stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <p class="review-text-content">Easy to use and effective</p>
+        </div>
+      </div>
+      <div class="review-col">
+        <div class="review-card-item photo-card" data-stars="5" style="--m:5;">
+          <img class="review-photo-media" src="reviews/vineet-wadhwa.jpg" alt="Photo shared by Vineet Wadhwa" loading="lazy" decoding="async">
+          <div class="review-photo-caption">
+          <div class="review-card-header">
+            <div class="review-avatar" style="background:#6E5A9E;">VW</div>
+            <div class="review-author-meta">
+              <span class="review-author-name">Vineet Wadhwa</span>
+              <span class="review-date">6 months ago</span>
+            </div>
+          </div>
+          <div class="review-stars-row" aria-label="5 out of 5 stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <p class="review-text-content">Super convenient pretty effective Wish the charge remained longer 5 star</p>
+          </div>
+        </div>
+        <div class="review-card-item photo-card" data-stars="4" style="--m:3;">
+          <img class="review-photo-media" src="reviews/nikhil-karthik.jpg" alt="Photo shared by Nikhil Karthik" loading="lazy" decoding="async">
+          <div class="review-photo-caption">
+          <div class="review-card-header">
+            <div class="review-avatar" style="background:#4F6478;">NK</div>
+            <div class="review-author-meta">
+              <span class="review-author-name">Nikhil Karthik</span>
               <span class="review-date">7 months ago</span>
             </div>
           </div>
-          <div class="review-stars-row" style="font-size:12px;">
-            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
-          </div>
-          <p class="review-text-content" style="font-size:12.5px;">
-            "Targeted spot relief. Fits in gym bag without taking any space."
-          </p>
-        </div>
-      </div>
-
-      <div class="review-card-item" data-stars="5">
-        <div class="review-card-header">
-          <div class="review-avatar" style="background:#C86422;">VR</div>
-          <div class="review-author-meta">
-            <span class="review-author-name">Vikram Reddy</span>
-            <span class="review-date">7 months ago</span>
+          <div class="review-stars-row" aria-label="4 out of 5 stars"><span>★</span><span>★</span><span>★</span><span>★</span><span class="star-off">★</span></div>
+          <p class="review-text-content">size dekhke laga kamzor hoga but use karke pata chala galat tha. mere papa ke liye liya tha but ab to mai khud use kar raha hu daily. battry life bhi badhiya. thankyou</p>
           </div>
         </div>
-        <div class="review-stars-row">
-          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
-        </div>
-        <p class="review-text-content">
-          What sold me was the portability and it genuinely delivers. Because it's 190 g and wireless, I've used it in situations a corded bulky massager would never allow — at my work desk, on the flight, and right after sports.
-        </p>
-      </div>
-
-      <!-- Photo Card 4 -->
-      <div class="review-card-item photo-card" data-stars="5">
-        <img class="review-photo-media" src="customer-review-photo-3.jpg" alt="Customer using massager on both legs" loading="lazy">
-        <div class="review-photo-caption">
+        <div class="review-card-item" data-stars="4" style="--m:9;">
           <div class="review-card-header">
-            <div class="review-avatar" style="background:#245842; width:30px; height:30px; font-size:11px;">SK</div>
+            <div class="review-avatar" style="background:#1B3A2B;">RB</div>
             <div class="review-author-meta">
-              <span class="review-author-name" style="font-size:13px;">Shruti K. <span style="color:#2E7D32; font-size:11px;">✓ Verified</span></span>
+              <span class="review-author-name">Rahul Bansal</span>
               <span class="review-date">7 months ago</span>
             </div>
           </div>
-          <div class="review-stars-row" style="font-size:12px;">
-            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
-          </div>
-          <p class="review-text-content" style="font-size:12.5px;">
-            "Post half-marathon recovery. Calves feel super light afterwards."
-          </p>
+          <div class="review-stars-row" aria-label="4 out of 5 stars"><span>★</span><span>★</span><span>★</span><span>★</span><span class="star-off">★</span></div>
+          <p class="review-text-content">sabse acchi baat iski portability hai. kahi bhi le jao bag me. weight na ke barabar. power bhi daily use ke liye more than enough. thoda aur battery indicator clear hota to acha tha pata chal jata kitni bachi hai</p>
         </div>
       </div>
-
-      <div class="review-card-item" data-stars="5">
-        <div class="review-card-header">
-          <div class="review-avatar" style="background:#245842;">SK</div>
-          <div class="review-author-meta">
-            <span class="review-author-name">Shruti K.</span>
-            <span class="review-date">7 months ago</span>
+      <div class="review-col">
+        <div class="review-card-item photo-card" data-stars="5" style="--m:1;">
+          <img class="review-photo-media" src="reviews/rajat-m.jpg" alt="Photo shared by Rajat M." loading="lazy" decoding="async">
+          <div class="review-photo-caption">
+          <div class="review-card-header">
+            <div class="review-avatar" style="background:#4F6E8A;">RM</div>
+            <div class="review-author-meta">
+              <span class="review-author-name">Rajat M.</span>
+              <span class="review-date">8 months ago</span>
+            </div>
+          </div>
+          <div class="review-stars-row" aria-label="5 out of 5 stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <p class="review-text-content">dude this product is insane. Tried it at an event this brand was sponsoring in Mumbai, it relieved my back so much at the event that I went home and ordered it asap, and I&#x27;m writing this review as we speak lol</p>
           </div>
         </div>
-        <div class="review-stars-row">
-          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+        <div class="review-card-item" data-stars="5" style="--m:4;">
+          <div class="review-card-header">
+            <div class="review-avatar" style="background:#6E5A9E;">VC</div>
+            <div class="review-author-meta">
+              <span class="review-author-name">Vikram Choudhary</span>
+              <span class="review-date">8 months ago</span>
+            </div>
+          </div>
+          <div class="review-stars-row" aria-label="5 out of 5 stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <p class="review-text-content">trips pe jaata rehta hu kaam ke liye. pehle recovery ka koi option nai hota tha kyunki bada gun pack karna possible nai. ab ye chota wala bag me daal deta hu. hotel me raat ko legs relax kar leta hu.</p>
         </div>
-        <p class="review-text-content">
-          Pehle laga marketing line hogi but use karke laga such me pocket sized miracle hai. Squeeze aur release pattern aisa lagta hai koi hath se daba raha ho. Heat add ho jata hai upar se toh aur maza aata hai.
-        </p>
+        <div class="review-card-item" data-stars="4" style="--m:6;">
+          <div class="review-card-header">
+            <div class="review-avatar" style="background:#6B7F6A;">DC</div>
+            <div class="review-author-meta">
+              <span class="review-author-name">Dhawal C.</span>
+              <span class="review-date">8 months ago</span>
+            </div>
+          </div>
+          <div class="review-stars-row" aria-label="4 out of 5 stars"><span>★</span><span>★</span><span>★</span><span>★</span><span class="star-off">★</span></div>
+          <p class="review-text-content">The problem with every massage gun I&#x27;d bought before was never power — it was that they were too big and too much hassle, so they lived in a cupboard and I&#x27;d forget I owned them.</p>
+        </div>
+        <div class="review-card-item" data-stars="5" style="--m:8;">
+          <div class="review-card-header">
+            <div class="review-avatar" style="background:#6B7F6A;">SG</div>
+            <div class="review-author-meta">
+              <span class="review-author-name">Sharad Gaike</span>
+              <span class="review-date">8 months ago</span>
+            </div>
+          </div>
+          <div class="review-stars-row" aria-label="5 out of 5 stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+          <p class="review-text-content">office bag me permanent jagah de di hai isko. itna halka hai ki weight ka pata hi nai chalta. lunch break me thoda sa neck aur shoulder kar leta hu. ekdum fresh. power achi hai daily ke liye.</p>
+        </div>
       </div>
-
-      <div class="review-card-item" data-stars="5">
-        <div class="review-card-header">
-          <div class="review-avatar" style="background:#E05A47;">NP</div>
-          <div class="review-author-meta">
-            <span class="review-author-name">Nilesh Pawar</span>
-            <span class="review-date">7 months ago</span>
+      <div class="review-col">
+        <div class="review-card-item photo-card" data-stars="4" style="--m:7;">
+          <img class="review-photo-media" src="reviews/kartik-shashtri.jpg" alt="Photo shared by Kartik Shashtri" loading="lazy" decoding="async">
+          <div class="review-photo-caption">
+          <div class="review-card-header">
+            <div class="review-avatar" style="background:#E2553F;">KS</div>
+            <div class="review-author-meta">
+              <span class="review-author-name">Kartik Shashtri</span>
+              <span class="review-date">9 months ago</span>
+            </div>
+          </div>
+          <div class="review-stars-row" aria-label="4 out of 5 stars"><span>★</span><span>★</span><span>★</span><span>★</span><span class="star-off">★</span></div>
+          <p class="review-text-content">acha hai yaar travel ke liye perfect. weight bilkul nai hai, jeans ki jeb me bhi aa jata hai almost lol. bas thoda aur attachments hote to aur badiya hota. overall happy</p>
           </div>
         </div>
-        <div class="review-stars-row">
-          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
-        </div>
-        <p class="review-text-content">
-          Meri maa ko ghutno aur pindliyon me dard rehta tha. Unke liye liya. Grip itni easy hai ki 65 saal ki age me bhi wo akele chalati hain. Chhoti gun hone se pakad me phisal nahi hoti. Battery bhi lambi chalti hai. Bahut khush hu yeh khareed kar!
-        </p>
-      </div>
-
-      <div class="review-card-item" data-stars="5">
-        <div class="review-card-header">
-          <div class="review-avatar" style="background:#142D1F;">AP</div>
-          <div class="review-author-meta">
-            <span class="review-author-name">Ananya Pillai</span>
-            <span class="review-date">8 months ago</span>
+        <div class="review-card-item photo-card" data-stars="3" style="--m:10;">
+          <img class="review-photo-media" src="reviews/akash-j.jpg" alt="Photo shared by Akash J." loading="lazy" decoding="async">
+          <div class="review-photo-caption">
+          <div class="review-card-header">
+            <div class="review-avatar" style="background:#E2553F;">AJ</div>
+            <div class="review-author-meta">
+              <span class="review-author-name">Akash J.</span>
+              <span class="review-date">9 months ago</span>
+            </div>
+          </div>
+          <div class="review-stars-row" aria-label="3 out of 5 stars"><span>★</span><span>★</span><span>★</span><span class="star-off">★</span><span class="star-off">★</span></div>
+          <p class="review-text-content">product to badhiya quality and compact hai aur acha but mujhe laga thoda aur sasta hona chahiye tha. power decent hai daily use ke liye. heavy duty deep tissue chahiye to shayad kam pade kisi ko.</p>
           </div>
         </div>
-        <div class="review-stars-row">
-          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
-        </div>
-        <p class="review-text-content">
-          The best thing I can say about this is that it removed every excuse not to use it. No wires, no setup, no drill — you press the top button and you're getting heat and percussive relief within seconds.
-        </p>
       </div>
-
     </div>
 
   </section>
@@ -4292,9 +4095,9 @@
     
     <!-- Step Badge & Header Group -->
     <div class="faq-badge-header-group">
-      <div class="faq-step-badge">7</div>
+      <div class="faq-step-badge">4</div>
       <h2 class="faq-title">People asked. We answered.</h2>
-      <p class="faq-subtitle">FAQ — specs, warranty and returns live here too</p>
+      <p class="faq-subtitle">Specs, warranty and returns are here too.</p>
     </div>
 
     <!-- Accordion List -->
@@ -4308,10 +4111,10 @@
         </button>
         <div class="faq-answer-panel">
           <p>
-            Just <strong>1 to 2 minutes per muscle group</strong> is ideal for daily relief (neck, shoulders, calves, or back). For post-workout recovery or stubborn knots, a 3–5 minute session works wonders.
+            Spend <strong>1 to 2 minutes on each muscle</strong> for daily use (neck, shoulders, back or calves). After a workout or on a stubborn knot, go up to 3 to 5 minutes.
           </p>
           <p>
-            The Smart Gun is equipped with a built-in <strong>10-minute smart safety timer</strong> that automatically pauses to prevent muscle over-stimulation and protect battery health.
+            It has a <strong>10-minute auto-off timer</strong>, so you can't overdo it by accident.
           </p>
         </div>
       </div>
@@ -4324,10 +4127,10 @@
         </button>
         <div class="faq-answer-panel">
           <p>
-            <strong>Yes, absolutely.</strong> Don't let the 190 g pocket weight fool you — Smart Gun 2.0 is engineered with a high-torque brushless motor delivering up to <strong>3,200 RPM</strong> with <strong>adaptive pressure sensing</strong>.
+            <strong>Yes.</strong> It weighs 190 g but runs a brushless motor at up to <strong>3,200 RPM</strong>, with a <strong>pressure sensor</strong> that sets the intensity.
           </p>
           <p>
-            When pressed lightly, it offers gentle soothing vibration. Press firmer into deep, tight knots and the smart sensor automatically increases percussion torque up to 12 kg stall force without stalling or slowing down.
+            Press lightly and it stays gentle. Press into a tight knot and it goes harder, up to 12 kg of stall force, without slowing down.
           </p>
         </div>
       </div>
@@ -4340,10 +4143,10 @@
         </button>
         <div class="faq-answer-panel">
           <p>
-            Smart Gun is designed for soft tissue and muscular recovery. During pregnancy, avoid percussion devices on the abdomen, lower back, or sensitive acupressure points; gentle use on calves or upper shoulders on Level 1 is generally fine, but we always advise checking with your obstetrician first.
+            Smart Gun is made for muscle recovery. If you are pregnant, don't use it on the abdomen, lower back or acupressure points, and check with your doctor before using it anywhere else, even on the lowest level.
           </p>
           <p>
-            For acute injuries (recent fractures, open wounds, severe swelling or deep vein thrombosis), rest first and avoid massaging directly over bones or inflamed joints.
+            Don't use it on a recent fracture, an open wound, severe swelling or a suspected blood clot (DVT), or directly over bones and inflamed joints.
           </p>
         </div>
       </div>
@@ -4356,10 +4159,10 @@
         </button>
         <div class="faq-answer-panel">
           <p>
-            <strong>Yes, 100%!</strong> Because it weighs just 190 g and uses a certified, TSA-compliant lithium-ion battery under 100 Wh, you can safely carry Smart Gun in your <strong>cabin baggage / carry-on</strong> on all domestic flights (IndiGo, Air India, Vistara) and international flights.
+            <strong>Yes.</strong> Its lithium-ion battery is under 100 Wh, which airlines allow in <strong>cabin baggage</strong> on domestic flights (IndiGo, Air India and others) and international flights. Keep it in your carry-on, not your checked-in bag.
           </p>
           <p>
-            It is a favorite companion for long flights, road trips, and daily commutes to immediately ease travel stiffness.
+            At 190 g it takes almost no space in your bag.
           </p>
         </div>
       </div>
@@ -4372,15 +4175,15 @@
         </button>
         <div class="faq-answer-panel">
           <p>
-            Engineered with modern USB-C charging so you never need a separate bulky power brick:
+            It charges over USB-C, the same cable as most phones.
           </p>
           <div class="faq-specs-grid">
-            <div class="faq-spec-item"><strong>Net Weight:</strong> 190 g (featherlight)</div>
-            <div class="faq-spec-item"><strong>Battery Life:</strong> Up to 4–5 hrs continuous use (~2 weeks on daily 10-min sessions)</div>
-            <div class="faq-spec-item"><strong>Charging Port:</strong> Universal USB Type-C fast charging (~90 mins full charge)</div>
-            <div class="faq-spec-item"><strong>Noise Level:</strong> Ultra-quiet ≤ 40 dB (library whisper)</div>
-            <div class="faq-spec-item"><strong>Speed Levels:</strong> 4 adaptive speed modes (1,800 to 3,200 RPM)</div>
-            <div class="faq-spec-item"><strong>In The Box:</strong> Smart Gun 2.0, silicone massage head, USB-C cable, travel pouch & manual</div>
+            <div class="faq-spec-item"><strong>Weight:</strong> 190 g</div>
+            <div class="faq-spec-item"><strong>Battery life:</strong> up to 4–5 hours of use (about 2 weeks at 10 minutes a day)</div>
+            <div class="faq-spec-item"><strong>Charging:</strong> USB-C, about 90 minutes to full</div>
+            <div class="faq-spec-item"><strong>Noise:</strong> up to 40 dB</div>
+            <div class="faq-spec-item"><strong>Speeds:</strong> 4 levels, 1,800 to 3,200 RPM</div>
+            <div class="faq-spec-item"><strong>In the box:</strong> Smart Gun 2.0, 2 heads, USB-C cable, travel pouch, manual</div>
           </div>
         </div>
       </div>
@@ -4393,13 +4196,13 @@
         </button>
         <div class="faq-answer-panel">
           <p>
-            We stand behind every Smart Gun with complete purchase security:
+            Here is how ordering works:
           </p>
           <p>
-            • <strong>Cash on Delivery (COD):</strong> Available nationwide with zero advance payment.<br>
-            • <strong>Prepaid Savings:</strong> Instant 10% OFF (Pay ₹2,700 instead of ₹3,000) when paying via UPI or cards.<br>
-            • <strong>7-Day Doorstep Replacement:</strong> If there is any defect or damage upon arrival, we arrange a free doorstep pickup and quick replacement.<br>
-            • <strong>6-Month Warranty:</strong> Covers motor, battery, and internal component performance.
+            • <strong>Cash on Delivery:</strong> available wherever the courier delivers, with a ₹49 COD fee.<br>
+            • <strong>Prepaid:</strong> 10% off when you pay online. You pay ₹2,700 instead of ₹3,000.<br>
+            • <strong>7-day replacement:</strong> if it arrives damaged or faulty, we pick it up from your door and send a new one.<br>
+            • <strong>6-month warranty:</strong> covers the motor, battery and internal parts.
           </p>
         </div>
       </div>
@@ -4411,7 +4214,7 @@
   <!-- ==================== SECTION 8: FINAL CTA BANNER ==================== -->
   <section class="section-final-cta-wrapper" id="final-cta">
     <h2 class="final-cta-headline">
-      Give your muscles the relief they've been asking for.
+      Relief that fits in your pocket.
     </h2>
 
     <div class="final-cta-price-row">
@@ -4425,8 +4228,8 @@
     </button>
 
     <div class="final-cta-trust-note">
-      <span>✓ Cash on Delivery Available</span>
-      <span>✓ Free Express Shipping</span>
+      <span>✓ Cash on Delivery available</span>
+      <span>✓ Free shipping on prepaid</span>
       <span>✓ 6-Month Warranty</span>
     </div>
   </section>
@@ -4442,7 +4245,7 @@
   <script>
     // Slider state
     let currentSlide = 0;
-    const totalSlides = 6;
+    const totalSlides = document.querySelectorAll('.slide').length;
     const slides = document.querySelectorAll('.slide');
     const thumbs = document.querySelectorAll('.thumb-item');
     const slideCounter = document.getElementById('slideCounter');
@@ -4655,12 +4458,35 @@
       solutionTrack.scrollBy({ left: direction * cardWidth, behavior: 'smooth' });
     }
 
-    function scrollCardToIndex(index) {
-      if (!solutionTrack) return;
+    function scrollCardToIndex(index, smooth = true) {
+      if (!solutionTrack) return null;
       const cards = solutionTrack.querySelectorAll('.body-part-card');
-      if (cards[index]) {
-        cards[index].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
-      }
+      const card = cards[index];
+      if (!card) return null;
+      const trackRect = solutionTrack.getBoundingClientRect();
+      const cardRect = card.getBoundingClientRect();
+      const centred = window.innerWidth <= 520;
+      let left = solutionTrack.scrollLeft + (cardRect.left - trackRect.left);
+      if (centred) left -= (solutionTrack.clientWidth - cardRect.width) / 2;
+      solutionTrack.scrollTo({ left: Math.max(0, left), behavior: smooth ? 'smooth' : 'auto' });
+      return card;
+    }
+
+    function goToSolution(index) {
+      const card = scrollCardToIndex(index);
+      if (!card) return;
+      // Bring the video carousel itself into view (not just the section heading)
+      const container = document.querySelector('.solution-carousel-container');
+      const cardH = card.getBoundingClientRect().height;
+      const top = container.getBoundingClientRect().top + window.scrollY;
+      const offset = Math.max(12, (window.innerHeight - cardH) / 2);
+      window.scrollTo({ top: Math.max(0, top - offset), behavior: 'smooth' });
+      // Make sure the clip is playing and briefly highlight it
+      const v = card.querySelector('video');
+      if (v) { const pr = v.play(); if (pr && pr.catch) pr.catch(() => {}); }
+      document.querySelectorAll('.body-part-card.is-target').forEach(c => c.classList.remove('is-target'));
+      card.classList.add('is-target');
+      setTimeout(() => card.classList.remove('is-target'), 1800);
     }
 
     function updateCarouselStatus() {
