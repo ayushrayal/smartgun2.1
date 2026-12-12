@@ -465,6 +465,8 @@
       color: #394B3F;
     }
 
+    .lbl-short { display: none; }
+
     /* BUNDLE & SAVE SECTION */
     .bundle-header-divider {
       display: flex;
@@ -2309,23 +2311,6 @@
         gap: 10px;
         margin-top: 20px;
       }
-      .review-col { gap: 10px; }
-      .review-card-item {
-        padding: 12px;
-        gap: 7px;
-        border-radius: 14px;
-        border-width: 1px;
-      }
-      .review-card-item.photo-card { padding: 0; }
-      .review-photo-caption { padding: 10px 12px 12px; gap: 6px; }
-      .review-card-header { gap: 8px; align-items: flex-start; }
-      .review-avatar { width: 30px; height: 30px; font-size: 11px; }
-      .review-author-meta { min-width: 0; }
-      .review-author-name { font-size: 12.5px; line-height: 1.25; overflow-wrap: anywhere; }
-      .review-date { font-size: 10.5px; }
-      .review-stars-row { font-size: 12px; }
-      .review-text-content { font-size: 12.5px; line-height: 1.5; }
-      .review-card-item:hover { transform: none; }
     }
 
     .review-card-item {
@@ -2836,6 +2821,7 @@
       }
       .mini-badge svg { width: 16px; height: 16px; flex-shrink: 0; }
       .price-card { padding: 18px 16px; }
+      .lbl-short { display: none; }
 
       /* Pain cards: tag + one-line quote, subtext hidden for a tighter list */
       .pain-points-list { gap: 10px; }
@@ -2853,6 +2839,38 @@
       .pain-fix-link { padding: 9px; }
       .pain-fix-link .fix-text { display: none; }
       .pain-quote { font-size: 13.5px; }
+    }
+    @media (max-width: 350px) {
+      .lbl-long { display: none; }
+      .lbl-short { display: inline; }
+    }
+
+    /* Reviews: compact 2-column grid on mobile */
+    @media (max-width: 640px) {
+      .reviews-masonry-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin-top: 20px;
+      }
+      .review-col { gap: 10px; }
+      .review-card-item {
+        padding: 12px;
+        gap: 7px;
+        border-radius: 14px;
+        border-width: 1px;
+      }
+      .review-card-item.photo-card { padding: 0; }
+      .review-photo-caption { padding: 10px 12px 12px; gap: 6px; }
+      .review-card-header { gap: 8px; align-items: flex-start; }
+      .review-avatar { width: 30px; height: 30px; font-size: 11px; }
+      .review-author-meta { min-width: 0; }
+      .review-author-name { font-size: 12.5px; line-height: 1.25; overflow-wrap: anywhere; }
+      .review-date { font-size: 10.5px; }
+      .review-stars-row { font-size: 12px; }
+      .review-text-content { font-size: 12.5px; line-height: 1.5; }
+      .review-card-item:hover { transform: none; }
+      .reviews-filter-pills { flex-wrap: nowrap; gap: 6px; justify-content: center; }
+      .review-filter-pill { padding: 7px 12px; font-size: 12px; white-space: nowrap; }
     }
   </style>
 </head>
@@ -3046,7 +3064,7 @@
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
             </svg>
-            <span>6-month warranty</span>
+            <span><span class="lbl-long">6-month warranty</span><span class="lbl-short">6-mo warranty</span></span>
           </div>
 
           <div class="mini-badge">
