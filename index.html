@@ -2872,6 +2872,11 @@
       .reviews-filter-pills { flex-wrap: nowrap; gap: 6px; justify-content: center; }
       .review-filter-pill { padding: 7px 12px; font-size: 12px; white-space: nowrap; }
     }
+
+    /* 3D emoji images (same look on every device) */
+    .emoji-img { width: 28px; height: 28px; display: block; }
+    .emoji-inline { width: 1.25em; height: 1.25em; display: inline-block; vertical-align: -0.28em; margin-left: 2px; }
+    @media (max-width: 580px) { .emoji-img { width: 25px; height: 25px; } }
   </style>
 </head>
 <body>
@@ -2946,7 +2951,7 @@
         <div class="title-row">
           <h1 class="product-title">Smart Massage Gun</h1>
         </div>
-        <p class="tagline">It's so small that it will fit in your pocket 😜</p>
+        <p class="tagline">It's so small that it will fit in your pocket <img class="emoji-inline" src="emoji/wink.png" alt="😜" width="22" height="22" decoding="async"></p>
       </div>
 
       <!-- Rating & Reviews -->
@@ -3399,7 +3404,7 @@
       <div class="pain-points-list">
 
         <button type="button" class="pain-card" onclick="goToSolution(0)">
-          <span class="pain-emoji-wrap">😣</span>
+          <span class="pain-emoji-wrap"><img class="emoji-img" src="emoji/neck.png" alt="" width="28" height="28" loading="lazy" decoding="async"></span>
           <span class="pain-body">
             <span class="pain-target-tag">Neck</span>
             <span class="pain-quote">&ldquo;My neck is stiff all day.&rdquo;</span>
@@ -3409,7 +3414,7 @@
         </button>
 
         <button type="button" class="pain-card" onclick="goToSolution(2)">
-          <span class="pain-emoji-wrap">😖</span>
+          <span class="pain-emoji-wrap"><img class="emoji-img" src="emoji/shoulders.png" alt="" width="28" height="28" loading="lazy" decoding="async"></span>
           <span class="pain-body">
             <span class="pain-target-tag">Shoulders &amp; Upper Back</span>
             <span class="pain-quote">&ldquo;I can't reach the knot.&rdquo;</span>
@@ -3419,7 +3424,7 @@
         </button>
 
         <button type="button" class="pain-card" onclick="goToSolution(3)">
-          <span class="pain-emoji-wrap">😩</span>
+          <span class="pain-emoji-wrap"><img class="emoji-img" src="emoji/lowerback.png" alt="" width="28" height="28" loading="lazy" decoding="async"></span>
           <span class="pain-body">
             <span class="pain-target-tag">Lower Back</span>
             <span class="pain-quote">&ldquo;My lower back aches.&rdquo;</span>
@@ -3429,7 +3434,7 @@
         </button>
 
         <button type="button" class="pain-card" onclick="goToSolution(4)">
-          <span class="pain-emoji-wrap">🦵</span>
+          <span class="pain-emoji-wrap"><img class="emoji-img" src="emoji/legs.png" alt="" width="28" height="28" loading="lazy" decoding="async"></span>
           <span class="pain-body">
             <span class="pain-target-tag">Legs &amp; Calves</span>
             <span class="pain-quote">&ldquo;My calves feel heavy.&rdquo;</span>
@@ -3439,7 +3444,7 @@
         </button>
 
         <button type="button" class="pain-card" onclick="goToSolution(5)">
-          <span class="pain-emoji-wrap">🦶</span>
+          <span class="pain-emoji-wrap"><img class="emoji-img" src="emoji/feet.png" alt="" width="28" height="28" loading="lazy" decoding="async"></span>
           <span class="pain-body">
             <span class="pain-target-tag">Feet</span>
             <span class="pain-quote">&ldquo;My feet always hurt.&rdquo;</span>
